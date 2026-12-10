@@ -291,8 +291,8 @@
  },
  {
   "name": "Battle of Paardeberg",
-  "lat": -29.0833,
-  "lon": 24.4833,
+  "lat": -28.9104,
+  "lon": 25.1735,
   "war": "BOER",
   "year": 1900,
   "description": "Roberts surrounded Cronjé and 4,000 Boers. Surrender on Majuba Day anniversary. Turning point of the war.",
@@ -331,11 +331,11 @@
  },
  {
   "name": "Battle of Roodewal",
-  "lat": -27.2667,
-  "lon": 26.2,
+  "lat": -27.2986,
+  "lon": 27.5222,
   "war": "BOER",
   "year": 1900,
-  "description": "De Wet destroyed a massive British supply train and mail depot on the railway line.",
+  "description": "Second Boer War, 7 June 1900, at Roodewal railway siding near Koppies in the northern Free State. General Christiaan de Wet attacked a British supply depot guarded by the 4th Derbyshire Militia, who surrendered. The Boers took what they could carry and burned the rest, including the mails.",
   "wikiTitle": "Battle of Roodewal",
   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Roodewal"
  },
@@ -391,8 +391,8 @@
  },
  {
   "name": "Battle of Tweebosch",
-  "lat": -27.2333,
-  "lon": 23.5167,
+  "lat": -26.5314,
+  "lon": 25.8101,
   "war": "BOER",
   "year": 1902,
   "description": "De la Rey routed Methuen's column. Methuen himself captured — highest-ranking British officer taken prisoner.",
