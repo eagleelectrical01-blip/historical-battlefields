@@ -1,0 +1,10 @@
+{
+  "_help": "rejected: Wikidata IDs (e.g. Q12345) or names you never want listed as discovered battlefields. aliases: extra words that should link a YouTube video to a battle already in battles.json.",
+  "rejected": [],
+  "aliases": {
+    "Amatola Campaign (War of the Axe)": ["war of the axe"],
+    "Battle of Blood River (Ncome)": ["blood river", "ncome"],
+    "Battle of Majuba Hill": ["majuba"],
+    "Siege of Mafeking": ["mafikeng"]
+  }
+}

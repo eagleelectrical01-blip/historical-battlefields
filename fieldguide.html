@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0"/>
+<title>SA Battlefields Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:"Crimson Text",Georgia,serif;background:#1a0f06;color:#1a120b;min-height:100vh}
+#cover{min-height:100vh;background:#0f0803;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center}
+.c-rule{width:180px;height:1px;background:linear-gradient(to right,transparent,#c8952a,transparent);margin:14px auto}
+#cover h1{font-family:"Playfair Display",serif;font-size:32px;font-weight:900;color:#f5ecd7;line-height:1.2}
+#cover .sub{font-family:"Playfair Display",serif;font-style:italic;font-size:18px;color:#e8c97a;margin-top:8px}
+#cover .meta{font-size:13px;color:#705040;margin-top:20px;line-height:1.9}
+#open-btn{margin-top:30px;background:none;border:2px solid #c8952a;color:#e8c97a;font-family:"Playfair Display",serif;font-size:14px;letter-spacing:3px;text-transform:uppercase;padding:14px 36px;cursor:pointer;width:100%;max-width:280px}
+#viewer{display:none;flex-direction:column;min-height:100vh}
+#viewer.show{display:flex}
+#topbar{background:#0f0803;padding:0 12px;height:52px;display:flex;align-items:center;border-bottom:2px solid #c8952a;position:sticky;top:0;z-index:100;gap:8px}
+#ham{background:none;border:none;color:#e8c97a;font-size:26px;cursor:pointer;padding:8px;line-height:1;flex-shrink:0}
+#tb-t{font-family:"Playfair Display",serif;font-size:12px;color:#e8c97a;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tb{background:none;border:1px solid #3b2a1a;color:#a09080;font-family:"Crimson Text",serif;font-size:12px;padding:5px 10px;cursor:pointer;border-radius:2px;white-space:nowrap;flex-shrink:0}
+#art{background:#f5ecd7;flex:1;padding:24px 16px 100px}
+.war-tag{font-family:"Playfair Display",serif;font-size:10px;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px}
+.btitle{font-family:"Playfair Display",serif;font-size:28px;font-weight:900;color:#1a120b;line-height:1.15;margin-bottom:4px}
+.byear{font-family:"Playfair Display",serif;font-style:italic;font-size:16px;color:#c8952a;margin-bottom:16px}
+.a-rule{height:2px;background:linear-gradient(to right,#8b1a1a,#c8952a,transparent);margin-bottom:20px}
+.hero-img{width:100%;max-height:240px;object-fit:cover;border:2px solid #e0d0b0;margin-bottom:6px;display:block;border-radius:4px}
+.img-cap{font-size:11px;color:#806050;font-style:italic;text-align:center;margin-bottom:18px}
+.summ{background:#ede0c4;border-left:4px solid #c8952a;padding:14px 16px;margin-bottom:22px;font-size:17px;line-height:1.6;color:#3b2a1a;font-style:italic;font-weight:600}
+.orn{text-align:center;color:#c8952a;font-size:18px;margin:18px 0}
+.full{font-size:16px;line-height:1.85;color:#1a120b}
+.full p{margin-bottom:14px}
+.load-txt{font-style:italic;color:#907050;font-size:14px;padding:12px 0}
+.err-txt{color:#8b1a1a;font-style:italic;font-size:14px;line-height:1.8}
+.info{margin-top:26px;background:#ede0c4;border:1px solid #e0d0b0;padding:16px;border-radius:4px}
+.info h4{font-family:"Playfair Display",serif;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c8952a;margin-bottom:12px}
+.irow{margin-bottom:10px}
+.ilbl{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#907050;display:block}
+.ival{font-size:15px;font-weight:600;color:#3b2a1a}
+.mlink{display:inline-block;margin-top:3px;font-size:13px;color:#8b1a1a;text-decoration:none;border-bottom:1px dotted #8b1a1a;font-style:italic}
+.yt-wrap{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.yt-btn{display:block;text-align:center;background:#cc0000;color:#fff;text-decoration:none;font-family:"Playfair Display",serif;font-size:14px;font-weight:700;padding:14px;border-radius:3px}
+.yt-btn2{background:#1a1a1a}
+.nav-row{display:flex;gap:10px;margin-top:36px;padding-top:18px;border-top:1px solid #e0d0b0}
+.nbtn{flex:1;background:#1a120b;color:#f5ecd7;border:none;font-family:"Playfair Display",serif;font-size:13px;padding:14px 10px;cursor:pointer;text-align:center;border-radius:3px}
+.nbtn:active{background:#8b1a1a}
+.nbtn:disabled{background:#c0b090;color:#888}
+#prog{height:3px;background:#c8952a;width:0;position:fixed;top:0;left:0;z-index:200}
+#abar{display:none;position:fixed;bottom:0;left:0;right:0;background:#0f0803;border-top:2px solid #c8952a;padding:10px 16px;align-items:center;gap:12px;z-index:200}
+#abar.show{display:flex}
+#a-t{flex:1;font-family:"Playfair Display",serif;font-size:12px;color:#e8c97a;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.abtn{background:none;border:1px solid #8b1a1a;color:#f08080;font-size:13px;padding:7px 14px;cursor:pointer;border-radius:2px}
+#overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.65);z-index:300}
+#drawer{position:fixed;top:0;left:0;bottom:0;width:85vw;max-width:300px;background:#0f0803;z-index:400;overflow-y:auto;transform:translateX(-100%);transition:transform .25s ease;display:flex;flex-direction:column}
+#drawer.open{transform:translateX(0)}
+#d-head{padding:16px 14px 12px;border-bottom:1px solid #2a1a0a;display:flex;align-items:center;justify-content:space-between}
+#d-head span{font-family:"Playfair Display",serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#e8c97a}
+#d-close{background:none;border:1px solid #3b2a1a;color:#a09080;font-size:14px;padding:5px 12px;cursor:pointer;border-radius:2px}
+#d-si{padding:10px 12px;border-bottom:1px solid #1a0f06}
+#d-si input{width:100%;background:#1a0f06;border:1px solid #3b2a1a;color:#f5ecd7;font-family:"Crimson Text",serif;font-size:14px;padding:8px 10px;border-radius:3px;outline:none}
+#d-nav{flex:1;overflow-y:auto}
+.d-ch{padding:10px 14px 8px;font-family:"Playfair Display",serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;border-bottom:1px solid #1a0f06;cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.d-ch-n{font-size:9px;background:#1a0f06;padding:2px 5px;border-radius:8px}
+.d-list{display:none}
+.d-item{padding:10px 14px 10px 20px;font-size:13px;color:#b09070;cursor:pointer;border-left:2px solid transparent;line-height:1.4}
+.d-item:active{color:#f5ecd7;border-left-color:#c8952a;background:#1a0f06}
+.d-yr{font-size:11px;color:#604030;display:block;margin-top:2px}
+.d-item.hidden{display:none}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<div id="cover">
+  <div style="font-size:48px">&#9876;</div>
+  <div class="c-rule"></div>
+  <h1>Historical Battlefields<br/>of South Africa</h1>
+  <div class="sub">A Complete Field Guide</div>
+  <div class="c-rule"></div>
+  <div class="meta">113 Battles &amp; Conflicts &nbsp;&middot;&nbsp; 9 Wars &nbsp;&middot;&nbsp; 1652&#8211;1915<br/>
+  Full Wikipedia Articles &nbsp;&middot;&nbsp; GPS Coordinates &nbsp;&middot;&nbsp; Historical Images</div>
+  <button id="open-btn">Open Field Guide</button>
+</div>
+<div id="viewer">
+  <div id="topbar">
+    <button id="ham" title="Contents">&#9776;</button>
+    <div id="tb-t">Field Guide</div>
+    <button class="tb" id="rbtn">&#9654; Read</button>
+    <button class="tb" id="print-btn">&#128438; PDF</button>
+  </div>
+  <div id="art"></div>
+</div>
+<div id="abar">
+  <div id="a-t">Reading...</div>
+  <button class="abtn" id="stop-btn">&#9632; Stop</button>
+</div>
+<div id="overlay"></div>
+<div id="drawer">
+  <div id="d-head">
+    <span>Contents</span>
+    <button id="d-close">&#10005; Close</button>
+  </div>
+  <div id="d-si">
+    <input type="text" id="d-q" placeholder="Search battles or year..."/>
+  </div>
+  <div id="d-nav"></div>
+</div>
+<script>
+var B=[{"n": "Battle of Isandlwana", "lat": -28.3561, "lon": 30.6522, "w": "ZULU", "y": 1879, "d": "Worst British defeat against an African force. 1,300+ British and allied troops killed. Zulu forces destroyed the British central column.", "t": "Battle of Isandlwana"}, {"n": "Battle of Rorke", "lat": -28.3508, "lon": 30.5269, "w": "ZULU", "y": 1879, "d": "139 British soldiers successfully defended the mission station against 3,000–4,000 Zulu warriors. 11 Victoria Crosses awarded — the most ever in a single action.", "t": "Battle of Rorke"}, {"n": "Battle of Ulundi", "lat": -28.3278, "lon": 31.4161, "w": "ZULU", "y": 1879, "d": "Final major battle of the Anglo-Zulu War. British square formation defeated the Zulu army and burned the royal kraal, ending organised Zulu resistance.", "t": "Battle of Ulundi"}, {"n": "Battle of Khambula", "lat": -27.7167, "lon": 30.6167, "w": "ZULU", "y": 1879, "d": "Decisive British victory that turned the tide after Isandlwana. Zulu suffered over 2,000 casualties attacking the fortified camp.", "t": "Battle of Khambula"}, {"n": "Battle of Gingindlovu", "lat": -28.9167, "lon": 31.5833, "w": "ZULU", "y": 1879, "d": "British relief column defeated a Zulu attack and broke the Siege of Eshowe.", "t": "Battle of Gingindlovu"}, {"n": "Battle of Hlobane", "lat": -27.7333, "lon": 30.75, "w": "ZULU", "y": 1879, "d": "Disastrous British defeat the day before Khambula. British raiding party routed on the plateau by Zulu forces.", "t": "Battle of Hlobane"}, {"n": "Battle of Nyezane", "lat": -28.75, "lon": 31.5333, "w": "ZULU", "y": 1879, "d": "First British victory of the Anglo-Zulu War, fought the same morning as the disaster at Isandlwana.", "t": "Battle of Nyezane"}, {"n": "Battle of Intombe", "lat": -27.3833, "lon": 30.5167, "w": "ZULU", "y": 1879, "d": "Zulu forces ambushed a British supply convoy crossing the flooded Ntombe River. 62 soldiers killed.", "t": "Battle of Intombe"}, {"n": "Siege of Eshowe", "lat": -28.8833, "lon": 31.4667, "w": "ZULU", "y": 1879, "d": "British garrison besieged at Fort Eshowe for 68 days during the first invasion. Relieved after Gingindlovu.", "t": "Siege of Eshowe"}, {"n": "Battle of Kambula Ridge (Second)", "lat": -27.85, "lon": 30.65, "w": "ZULU", "y": 1879, "d": "Skirmish near the main Khambula position during the Anglo-Zulu War.", "t": "Battle of Khambula"}, {"n": "Battle of eTshaneni", "lat": -27.5667, "lon": 31.3, "w": "ZULU", "y": 1884, "d": "Zulu civil war battle between the Usuthu and Mandlakazi factions after the defeat of Cetshwayo.", "t": "Battle of eTshaneni"}, {"n": "Battle of Majuba Hill", "lat": -27.4667, "lon": 29.8333, "w": "BOER1", "y": 1881, "d": "Decisive Boer victory. General Colley killed leading the British up the hill. Led to the Pretoria Convention restoring Transvaal self-government.", "t": "Battle of Majuba Hill"}, {"n": "Battle of Laing", "lat": -27.4833, "lon": 29.8833, "w": "BOER1", "y": 1881, "d": "Boer forces repulsed three British attacks on the Drakensberg pass. General Colley", "t": "Battle of Laing"}, {"n": "Battle of Ingogo", "lat": -27.5167, "lon": 29.9, "w": "BOER1", "y": 1881, "d": "British column ambushed at the Ingogo River. Over 150 British casualties before nightfall allowed escape.", "t": "Battle of Ingogo"}, {"n": "Battle of Bronkhorstspruit", "lat": -25.7833, "lon": 28.75, "w": "BOER1", "y": 1880, "d": "Opening battle of the First Boer War. Boers ambushed a British column near Pretoria. 57 killed, 101 wounded.", "t": "Battle of Bronkhorstspruit"}, {"n": "Siege of Potchefstroom (First Boer War)", "lat": -26.7144, "lon": 27.1007, "w": "BOER1", "y": 1880, "d": "Boer forces besieged the British garrison at Potchefstroom for 94 days.", "t": "Siege of Potchefstroom"}, {"n": "Battle of Talana Hill", "lat": -27.9833, "lon": 30.1833, "w": "BOER", "y": 1899, "d": "Very first land battle of the Second Boer War. British took the hill but lost General Penn Symons, who died of wounds.", "t": "Battle of Talana Hill"}, {"n": "Battle of Elandslaagte", "lat": -28.3833, "lon": 29.9833, "w": "BOER", "y": 1899, "d": "British victory. General French and Colonel Hamilton routed a Boer force and captured their guns.", "t": "Battle of Elandslaagte"}, {"n": "Battle of Lombard", "lat": -28.5333, "lon": 29.8167, "w": "BOER", "y": 1899, "d": "Boers cut off Ladysmith, capturing British artillery and encircling 13,000 troops.", "t": "Battle of Lombard"}, {"n": "Siege of Ladysmith", "lat": -28.5667, "lon": 29.7833, "w": "BOER", "y": 1899, "d": "Boers besieged Ladysmith for 118 days with 13,500 British troops trapped. Relieved by Buller in February 1900.", "t": "Siege of Ladysmith"}, {"n": "Battle of Colenso", "lat": -28.7333, "lon": 29.8333, "w": "BOER", "y": 1899, "d": "Black Week disaster. Buller", "t": "Battle of Colenso"}, {"n": "Battle of Stormberg", "lat": -31.2833, "lon": 26.5333, "w": "BOER", "y": 1899, "d": "Black Week disaster in the Cape Colony. British force lost 700 men after getting lost in the dark.", "t": "Battle of Stormberg"}, {"n": "Battle of Magersfontein", "lat": -28.9333, "lon": 24.8, "w": "BOER", "y": 1899, "d": "Black Week. Highland Brigade marched into concealed Boer trenches at night. 902 British casualties.", "t": "Battle of Magersfontein"}, {"n": "Battle of Modder River", "lat": -28.9667, "lon": 24.6333, "w": "BOER", "y": 1899, "d": "Boers hidden in riverbank trenches pinned down British forces all day. Tactical draw.", "t": "Battle of Modder River"}, {"n": "Siege of Kimberley", "lat": -28.7282, "lon": 24.7499, "w": "BOER", "y": 1899, "d": "124-day siege of the diamond city. Cecil Rhodes and De Beers mines besieged. Relieved by French", "t": "Siege of Kimberley"}, {"n": "Siege of Mafeking", "lat": -25.8653, "lon": 25.6442, "w": "BOER", "y": 1899, "d": "217-day siege led by Colonel Baden-Powell with 1,500 men. Relief on 17 May 1900 celebrated across the Empire.", "t": "Siege of Mafeking"}, {"n": "Battle of Vaalkrans", "lat": -28.65, "lon": 29.65, "w": "BOER", "y": 1900, "d": "Failed British attempt to cross the Thukela River to relieve Ladysmith. Buller withdrew after 3 days.", "t": "Battle of Vaalkrans"}, {"n": "Battle of Spionkop", "lat": -28.6167, "lon": 29.5333, "w": "BOER", "y": 1900, "d": "Bloodiest single day of the Boer War. British took the hilltop in fog but found themselves in a natural killing ground. 1,700 casualties.", "t": "Battle of Spion Kop"}, {"n": "Battle of Tugela Heights", "lat": -28.6833, "lon": 29.65, "w": "BOER", "y": 1900, "d": "Buller finally broke through Boer lines after multiple failed attempts. Ladysmith relieved 5 days later.", "t": "Battle of Tugela Heights"}, {"n": "Battle of Paardeberg", "lat": -29.0833, "lon": 24.4833, "w": "BOER", "y": 1900, "d": "Roberts surrounded Cronjé and 4,000 Boers. Surrender on Majuba Day anniversary. Turning point of the war.", "t": "Battle of Paardeberg"}, {"n": "Battle of Poplar Grove", "lat": -29.15, "lon": 25.0167, "w": "BOER", "y": 1900, "d": "British cavalry failed to cut off retreating Boers including Presidents Kruger and Steyn.", "t": "Battle of Poplar Grove"}, {"n": "Battle of Driefontein", "lat": -29.2, "lon": 25.3667, "w": "BOER", "y": 1900, "d": "British victory on the advance to Bloemfontein. De Wet fought a rearguard action.", "t": "Battle of Driefontein"}, {"n": "Battle of Sannah", "lat": -29.1333, "lon": 26.3667, "w": "BOER", "y": 1900, "d": "De Wet", "t": "Battle of Sannah"}, {"n": "Battle of Roodewal", "lat": -27.2667, "lon": 26.2, "w": "BOER", "y": 1900, "d": "De Wet destroyed a massive British supply train and mail depot on the railway line.", "t": "Battle of Roodewal"}, {"n": "Battle of Diamond Hill", "lat": -25.65, "lon": 28.55, "w": "BOER", "y": 1900, "d": "Last pitched battle near Pretoria. Roberts and Botha fought for 2 days before Boers withdrew.", "t": "Battle of Diamond Hill"}, {"n": "Battle of Bergendal", "lat": -25.0667, "lon": 30.3167, "w": "BOER", "y": 1900, "d": "Last conventional battle before guerrilla war began. ZAR police unit held out against massive British attack.", "t": "Battle of Bergendal"}, {"n": "Battle of Nooitgedacht", "lat": -25.8, "lon": 27.55, "w": "BOER", "y": 1900, "d": "De la Rey surprised General Clements in the Magaliesberg. 637 British casualties.", "t": "Battle of Nooitgedacht"}, {"n": "Battle of Tweefontein", "lat": -27.5, "lon": 26.75, "w": "BOER", "y": 1901, "d": "De Wet", "t": "Battle of Tweefontein"}, {"n": "Battle of Bakenlaagte", "lat": -26.3333, "lon": 30.3333, "w": "BOER", "y": 1901, "d": "Botha ambushed Colonel Benson", "t": "Battle of Bakenlaagte"}, {"n": "Battle of Tweebosch", "lat": -27.2333, "lon": 23.5167, "w": "BOER", "y": 1902, "d": "De la Rey routed Methuen", "t": "Battle of Tweebosch"}, {"n": "Battle of Vlakfontein", "lat": -26.55, "lon": 27.55, "w": "BOER", "y": 1901, "d": "Boers ambushed a British mounted column in the western Transvaal.", "t": "Battle of Vlakfontein"}, {"n": "Concentration Camp - Bloemfontein", "lat": -29.1167, "lon": 26.2167, "w": "BOER", "y": 1901, "d": "Largest British concentration camp. Over 26,000 Boer women and children died in the camps nationally.", "t": "Concentration camps in the Second Boer War"}, {"n": "Battle of Grahamstown 1819", "lat": -33.3042, "lon": 26.5328, "w": "FRONTIER", "y": 1819, "d": "Xhosa chief Makana led 10,000 warriors in an attack on the colonial capital. Repulsed by garrison and Khoi allies. Decisive frontier battle.", "t": "Battle of Grahamstown (1819)"}, {"n": "Amatola Campaign (War of the Axe)", "lat": -32.65, "lon": 27.15, "w": "FRONTIER", "y": 1847, "d": "British operations in the Amatola Mountains against the Xhosa during the Seventh Frontier War.", "t": "Seventh Frontier War"}, {"n": "Battle of Boomah Pass", "lat": -32.7, "lon": 27.2, "w": "FRONTIER", "y": 1846, "d": "Major engagement during the War of the Axe at the Boomah Pass in the Amatola foothills.", "t": "Seventh Frontier War"}, {"n": "Battle of Waterkloof", "lat": -32.8333, "lon": 26.9, "w": "FRONTIER", "y": 1851, "d": "Prolonged guerrilla campaign in the Waterkloof ravines. Eighth Frontier War. British struggled to dislodge Xhosa fighters.", "t": "Eighth Frontier War"}, {"n": "Fort Cox (Eighth Frontier War)", "lat": -32.7333, "lon": 27.1167, "w": "FRONTIER", "y": 1850, "d": "British fort besieged and relieved during the War of Mlanjeni (Eighth Frontier War).", "t": "Eighth Frontier War"}, {"n": "Battle of Debe Nek", "lat": -32.8, "lon": 26.95, "w": "FRONTIER", "y": 1851, "d": "British forces ambushed in a pass during the Eighth Frontier War.", "t": "Eighth Frontier War"}, {"n": "Battle of Centane (Ninth Frontier War)", "lat": -32.4833, "lon": 28.3333, "w": "FRONTIER", "y": 1878, "d": "Final battle of the Ninth Frontier War. British forces defeated the last major Xhosa resistance.", "t": "Ninth Frontier War"}, {"n": "Battle of Blood River (Ncome)", "lat": -28.1889, "lon": 30.3167, "w": "VOORTREK", "y": 1838, "d": "470 Voortrekkers defeated 10,000–15,000 Zulu warriors. No Voortrekker deaths. 16 December is Day of the Vow (now Day of Reconciliation).", "t": "Battle of Blood River"}, {"n": "Battle of Italeni", "lat": -28.6667, "lon": 29.9167, "w": "VOORTREK", "y": 1838, "d": "Zulu forces ambushed and routed a Voortrekker commando under Potgieter and Uys. Piet Uys killed.", "t": "Battle of Italeni"}, {"n": "Bloukrans / Weenen Massacre", "lat": -28.9333, "lon": 29.65, "w": "VOORTREK", "y": 1838, "d": "Zulu forces killed 500+ Voortrekkers including women and children in night raids on three encampments.", "t": "Weenen massacre"}, {"n": "Battle of Vegkop", "lat": -27.05, "lon": 27.05, "w": "VOORTREK", "y": 1836, "d": "First major battle of the Great Trek. 6,000 Ndebele attacked the Voortrekker laager. Boers repulsed the attack but lost all their livestock.", "t": "Battle of Vegkop"}, {"n": "Battle of Mosega", "lat": -26.0833, "lon": 26.5833, "w": "VOORTREK", "y": 1837, "d": "Combined Voortrekker and Rolong force destroyed Mzilikazi", "t": "Battle of Mosega"}, {"n": "Battle of Kapain", "lat": -25.6667, "lon": 26.35, "w": "VOORTREK", "y": 1837, "d": "Second major Voortrekker attack on Mzilikazi", "t": "Battle of Kapain"}, {"n": "Thaba Bosiu (Moshoeshoe", "lat": -29.5167, "lon": 27.55, "w": "BASOTHO", "y": 1824, "d": "Mountain fortress of Moshoeshoe I. Repeatedly attacked and never taken. Symbol of Basotho nationhood.", "t": "Thaba Bosiu"}, {"n": "Battle of Berea", "lat": -29.35, "lon": 27.75, "w": "BASOTHO", "y": 1852, "d": "Basotho forces repulsed British General Cathcart", "t": "Battle of Berea"}, {"n": "Battle of Viervoet", "lat": -28.8833, "lon": 27.35, "w": "BASOTHO", "y": 1851, "d": "Basotho cavalry defeated an Orange Free State commando. Major Basotho victory.", "t": "Battle of Viervoet"}, {"n": "Morosi", "lat": -30.3167, "lon": 27.55, "w": "BASOTHO", "y": 1879, "d": "Cape Colony besieged the mountain fortress of Chief Morosi for 8 months before finally storming it.", "t": "Morosi"}, {"n": "Gun War (Basotho Rebellion)", "lat": -29.4667, "lon": 27.7333, "w": "BASOTHO", "y": 1880, "d": "Basotho revolt against Cape Colony disarmament policy. Resulted in Basutoland becoming a Crown protectorate — saving it from absorption into South Africa.", "t": "Gun War"}, {"n": "Battle of Kolonyama", "lat": -29.2167, "lon": 27.9167, "w": "BASOTHO", "y": 1880, "d": "Major engagement during the Gun War between colonial forces and Basotho fighters.", "t": "Gun War"}, {"n": "Battle of Mome Gorge", "lat": -28.5833, "lon": 31.0, "w": "OTHER", "y": 1906, "d": "Final battle of the Bambatha Rebellion. Colonial forces trapped Zulu rebels in the gorge. Bambatha killed. Last armed Zulu resistance.", "t": "Battle of Mome Gorge"}, {"n": "Battle of Bobe Ridge", "lat": -28.6333, "lon": 30.95, "w": "OTHER", "y": 1906, "d": "Early engagement of the Bambatha Rebellion in the Nkandla Forest area of Zululand.", "t": "Bambatha rebellion"}, {"n": "Mpanza Valley (Bambatha Rebellion)", "lat": -29.0167, "lon": 30.55, "w": "OTHER", "y": 1906, "d": "Opening battles of the Bambatha Rebellion in the Mpanza Valley, Natal.", "t": "Bambatha rebellion"}, {"n": "Battle of Tsate (Sekhukhune", "lat": -24.7333, "lon": 29.9, "w": "OTHER", "y": 1879, "d": "British and colonial forces stormed Sekhukhune", "t": "Bapedi War"}, {"n": "First Bapedi-ZAR War (Lulu Mountains)", "lat": -24.8, "lon": 30.1, "w": "OTHER", "y": 1876, "d": "ZAR forces under President Burgers failed to take Sekhukhune", "t": "Bapedi War"}, {"n": "Battle of Dithakong", "lat": -26.45, "lon": 23.5667, "w": "OTHER", "y": 1823, "d": "Griqua horsemen and missionary allies defeated a Mantatee force during the Difaqane. First use of horses and guns against traditional forces on the highveld.", "t": "Battle of Dithakong"}, {"n": "Battle of Mhlatuze River (Shaka era)", "lat": -28.75, "lon": 31.75, "w": "OTHER", "y": 1826, "d": "Zulu forces under Shaka defeated the Ndwandwe in the final battle ending Ndwandwe power.", "t": "Zulu Kingdom"}, {"n": "Battle of Campbell (Griqua-Tlhaping)", "lat": -28.7833, "lon": 23.7, "w": "OTHER", "y": 1878, "d": "Colonial forces defeated Griqua rebels under Waterboer who resisted annexation of Griqualand West.", "t": "Griqua"}, {"n": "Battle of Mushroom Valley (Maritz Rebellion)", "lat": -29.25, "lon": 26.3, "w": "OTHER", "y": 1914, "d": "Government forces under Louis Botha defeated Afrikaner rebels who refused to fight Germany in WWI.", "t": "Maritz Rebellion"}, {"n": "Battle of Sandfontein (GSWA Campaign)", "lat": -26.9333, "lon": 17.4833, "w": "OTHER", "y": 1914, "d": "German forces surrounded a South African column in the Namib Desert. Force surrendered after running out of water.", "t": "Battle of Sandfontein"}, {"n": "Battle of Trekkopjes (GSWA)", "lat": -22.45, "lon": 14.85, "w": "OTHER", "y": 1915, "d": "South African forces defeated the German garrison in the South West Africa campaign of WWI.", "t": "Battle of Trekkopjes"}, {"n": "Battle of Ndzundza Koppies (Mapoch", "lat": -25.4167, "lon": 29.9, "w": "OTHER", "y": 1883, "d": "ZAR forces besieged the Ndzundza Swazi in their mountain caves for months before they surrendered.", "t": "Mapoch"}, {"n": "Battle of Muizenberg", "lat": -34.1077, "lon": 18.4674, "w": "CAPE", "y": 1795, "d": "First battle fought on South African soil. British forces defeated the Dutch VOC garrison, capturing the Cape Colony for the first time. Gave Britain control of the vital sea route to India.", "t": "Battle of Muizenberg"}, {"n": "Battle of Blaauwberg", "lat": -33.6833, "lon": 18.4667, "w": "CAPE", "y": 1806, "d": "British forces under General Baird defeated the Batavian (Dutch) garrison 20km north of Cape Town. Established permanent British rule over the Cape Colony. One of the most consequential battles in southern African history.", "t": "Battle of Blaauwberg"}, {"n": "Slachtersnek Rebellion", "lat": -32.5167, "lon": 26.7667, "w": "CAPE", "y": 1815, "d": "First Afrikaner rebellion against British rule. Five rebel leaders were hanged after the rope broke repeatedly — creating a powerful martyrdom myth that fuelled Boer resistance for generations.", "t": "Slachter"}, {"n": "Battle of Grahamstown (1819)", "lat": -33.3042, "lon": 26.5328, "w": "CAPE", "y": 1819, "d": "Xhosa prophet Makana led 10,000 warriors in a dawn attack on the colonial town. Repulsed by a small garrison and allied forces. Makana surrendered shortly after to end the war.", "t": "Battle of Grahamstown (1819)"}, {"n": "Battle of Kraaipan", "lat": -26.5833, "lon": 24.6833, "w": "BOER", "y": 1899, "d": "Very first battle of the Second Boer War, fought 12 October 1899 — one day after war was declared. Boers captured a British armoured train near Mafeking, opening the campaign.", "t": "Battle of Kraaipan"}, {"n": "Battle of Belmont", "lat": -29.4333, "lon": 24.3, "w": "BOER", "y": 1899, "d": "Methuen", "t": "Battle of Belmont (1899)"}, {"n": "Battle of Graspan (Enslin)", "lat": -29.35, "lon": 24.35, "w": "BOER", "y": 1899, "d": "Second battle of Methuen", "t": "Battle of Graspan"}, {"n": "Battle of Colesberg", "lat": -30.7167, "lon": 25.1, "w": "BOER", "y": 1899, "d": "Series of engagements around Colesberg from December 1899 to February 1900. Boers under De la Rey prevented British from advancing northward through the Cape Colony for months.", "t": "Colesberg"}, {"n": "Battle of Stormberg Junction", "lat": -31.2833, "lon": 26.5333, "w": "BOER", "y": 1899, "d": "Black Week disaster. General Gatacre", "t": "Battle of Stormberg"}, {"n": "De Wet", "lat": -31.0667, "lon": 24.4167, "w": "BOER", "y": 1901, "d": "General Christiaan de Wet led a Boer commando deep into the Cape Colony in early 1901, evading large British columns in the Karoo. A famous episode of guerrilla warfare.", "t": "Christiaan de Wet"}, {"n": "Concentration Camp – Springfontein", "lat": -30.25, "lon": 25.7167, "w": "BOER", "y": 1901, "d": "One of the largest British concentration camps in the Karoo region. Thousands of Boer women, children and Black South Africans were interned here under terrible conditions.", "t": "Concentration camps in the Second Boer War"}, {"n": "Concentration Camp – Bethulie", "lat": -30.5167, "lon": 25.9833, "w": "BOER", "y": 1901, "d": "Major Karoo concentration camp where Emily Hobhouse exposed the terrible conditions to the British public, triggering a national scandal and eventually an inquiry.", "t": "Concentration camps in the Second Boer War"}, {"n": "Battle of Matjiesfontein", "lat": -33.2333, "lon": 20.5833, "w": "BOER", "y": 1900, "d": "Strategic Karoo railway junction garrisoned by British forces. Site of Boer guerrilla operations in the Western Cape during the latter phases of the war.", "t": "Matjiesfontein"}, {"n": "Battle of Boomplaats", "lat": -29.75, "lon": 25.5833, "w": "VOORTREK", "y": 1848, "d": "British forces under Sir Harry Smith defeated a Boer force under Andries Pretorius near the Orange River. Led to British annexation of the territory between the Orange and Vaal rivers as the Orange River Sovereignty.", "t": "Battle of Boomplaats"}, {"n": "Battle of Zwartkoppen", "lat": -26.25, "lon": 28.0, "w": "VOORTREK", "y": 1854, "d": "Engagement between Voortrekker factions and Batlapin people in the Transvaal as Boer settlers consolidated control over the interior.", "t": "Voortrekkers"}, {"n": "Battle of Congella (Natal Republic)", "lat": -29.8667, "lon": 31.0167, "w": "VOORTREK", "y": 1842, "d": "Voortrekkers under Pretorius ambushed a British column at Congella near Durban Bay. British force under Captain Smith was routed. Led to the eventual British annexation of Natal.", "t": "Battle of Congella"}, {"n": "Griqua Battle of Swartkoppies", "lat": -29.8833, "lon": 25.3167, "w": "VOORTREK", "y": 1845, "d": "Battle between Griqua forces under Adam Kok III and Voortrekker settlers who refused to leave Griqua territory. Voortrekkers defeated. Part of the broader contest for the interior.", "t": "Adam Kok III"}, {"n": "Battle of Ndondakusuka", "lat": -29.3167, "lon": 31.2667, "w": "VOORTREK", "y": 1856, "d": "Massive Zulu civil war battle between the USuthu faction (supporting Cetshwayo) and the iziGqoza (supporting Mbuyazi). Estimated 5,000–7,000 killed — one of the bloodiest battles in southern African history.", "t": "Battle of Ndondakusuka"}, {"n": "Battle of Wepener", "lat": -29.7333, "lon": 27.0333, "w": "BOER", "y": 1900, "d": "Boer forces besieged a colonial (Basutoland Mounted Police) garrison at Wepener for 16 days. The garrison held out until relieved, in one of the few successful defensive sieges of the war.", "t": "Battle of Wepener"}, {"n": "Battle of Abrahamskraal", "lat": -30.15, "lon": 25.55, "w": "BOER", "y": 1900, "d": "Engagement in the central Free State during Lord Roberts", "t": "Second Boer War"}, {"n": "Battle of Surrender Hill (Doornkop)", "lat": -26.2167, "lon": 27.7833, "w": "BOER", "y": 1900, "d": "British forces trapped and forced the surrender of a Boer commando near Johannesburg. Also the site where the Jameson Raiders surrendered in 1896.", "t": "Battle of Doornkop"}, {"n": "Battle of Rooiwal", "lat": -25.9167, "lon": 26.5, "w": "BOER", "y": 1902, "d": "One of the very last battles of the Boer War. Boer force under Kemp and Potgieter charged British lines in a desperate cavalry attack. Decisively defeated — effectively ending organised Boer resistance.", "t": "Battle of Rooiwal"}, {"n": "Battle of Harts River", "lat": -27.0, "lon": 24.8833, "w": "BOER", "y": 1902, "d": "Large engagement near Wolmaransstad just weeks before the Peace of Vereeniging. One of De la Rey", "t": "Battle of Harts River"}, {"n": "Jameson Raid (Doornkop)", "lat": -26.2167, "lon": 27.7833, "w": "BOER", "y": 1896, "d": "Dr Leander Starr Jameson led 500 BSAC police in a failed coup attempt to overthrow the ZAR government. Surrendered at Doornkop. The raid inflamed Boer-British tensions and directly contributed to the outbreak of the Second Boer War.", "t": "Jameson Raid"}, {"n": "Battle of Willow Grange", "lat": -29.3333, "lon": 29.8667, "w": "BOER", "y": 1899, "d": "Boer forces ambushed a British column south of Estcourt in Natal in the opening weeks of the war. Slowed the British response to the Natal invasion.", "t": "Battle of Willow Grange"}, {"n": "Battle of Modderspruit", "lat": -28.5167, "lon": 29.8833, "w": "BOER", "y": 1899, "d": "Boer forces cut off British cavalry during the operations leading to the siege of Ladysmith. Part of the same day", "t": "Battle of Modderspruit"}, {"n": "Battle of Hlangwane Hill", "lat": -28.7667, "lon": 29.85, "w": "BOER", "y": 1900, "d": "Buller captured the strategically vital Hlangwane Hill south of the Thukela River — the key to finally breaking through to relieve Ladysmith.", "t": "Battle of Hlangwane"}, {"n": "Battle of Dundee (Glencoe)", "lat": -28.1667, "lon": 30.2333, "w": "BOER", "y": 1899, "d": "Boers shelled the British camp at Dundee from Talana Hill. Fought on the same day as Talana Hill — together they comprised the opening actions of the Natal campaign.", "t": "Battle of Talana Hill"}, {"n": "Battle of Dontsa (Fifth Frontier War)", "lat": -33.0, "lon": 27.1, "w": "FRONTIER", "y": 1819, "d": "British forces pursued Xhosa forces deep into enemy territory during the Fifth Frontier War. Part of the series of conflicts along the Great Fish River frontier.", "t": "Fifth Frontier War"}, {"n": "Battle of Trompetter", "lat": -33.1667, "lon": 27.05, "w": "FRONTIER", "y": 1835, "d": "Major engagement of the Sixth Frontier War (War of Hintsa). British and Boer forces fought Xhosa warriors under Hintsa at the Kei River crossings.", "t": "Sixth Frontier War"}, {"n": "Death of Hintsa (Sixth Frontier War)", "lat": -32.7, "lon": 27.7, "w": "FRONTIER", "y": 1835, "d": "Xhosa paramount chief Hintsa was killed by British forces while allegedly attempting to escape after surrendering. His death remains highly controversial and is a painful memory in Xhosa history.", "t": "Hintsa"}, {"n": "Battle of Gwanga (Seventh Frontier War)", "lat": -32.85, "lon": 27.4, "w": "FRONTIER", "y": 1846, "d": "Large engagement during the War of the Axe. British forces under General Somerset fought Xhosa warriors under Sandile near the Gwanga River.", "t": "Seventh Frontier War"}, {"n": "Battle of Milk Bush (Eighth Frontier War)", "lat": -32.9167, "lon": 26.85, "w": "FRONTIER", "y": 1850, "d": "Opening battle of the Eighth Frontier War (War of Mlanjeni). British column ambushed near Fort White. One of the worst British defeats of the Frontier Wars.", "t": "Eighth Frontier War"}, {"n": "Battle of Elandsfontein (Sekhukhune War)", "lat": -25.5, "lon": 28.3667, "w": "OTHER", "y": 1877, "d": "British forces clashed with ZAR (Transvaal Republic) irregulars during the confused period of British annexation of the Transvaal in 1877.", "t": "Annexation of the Transvaal"}, {"n": "Battle of Blood River Poort", "lat": -27.8333, "lon": 30.35, "w": "BOER", "y": 1901, "d": "Botha ambushed and routed a British mounted infantry column near Dundee during the guerrilla phase of the Boer War. One of Botha", "t": "Battle of Blood River Poort"}, {"n": "Battle of Groenkop", "lat": -28.1167, "lon": 28.9167, "w": "BOER", "y": 1901, "d": "De Wet", "t": "Battle of Groenkop"}, {"n": "Battle of Moedwil", "lat": -25.55, "lon": 26.4167, "w": "BOER", "y": 1901, "d": "De la Rey attacked a British garrison at Moedwil near Rustenburg in the western Transvaal. Boer forces inflicted significant casualties before withdrawing.", "t": "Battle of Moedwil"}, {"n": "Battle of Yzer Spruit", "lat": -26.1667, "lon": 25.7333, "w": "BOER", "y": 1902, "d": "De la Rey ambushed and captured the supplies of a British column near Lichtenburg in the final months of the Boer War.", "t": "Battle of Yzer Spruit"}, {"n": "Khoikhoi-Dutch Wars (Cape Colony)", "lat": -33.9249, "lon": 18.4241, "w": "CAPE", "y": 1659, "d": "First recorded wars in South African history between the Dutch settlers and the Khoikhoi people over land and cattle. The first Khoikhoi-Dutch War began in 1659 after the Dutch established their fort at the Cape in 1652.", "t": "Khoikhoi-Dutch Wars"}, {"n": "Battle of the Kei (Ninth Frontier War)", "lat": -32.6833, "lon": 28.3667, "w": "FRONTIER", "y": 1877, "d": "Opening engagement of the Ninth Frontier War (Gcaleka War). Colonial forces crossed the Kei River to attack Gcaleka Xhosa, triggering the final Frontier War.", "t": "Ninth Frontier War"}];
+var CH={
+  CAPE:{l:"Cape Colony Wars",p:"1652-1815",c:"#2a8a6a"},
+  VOORTREK:{l:"Voortrekker Conflicts",p:"1836-1856",c:"#8a3aaa"},
+  FRONTIER:{l:"Frontier / Xhosa Wars",p:"1779-1879",c:"#3a8a4a"},
+  BASOTHO:{l:"Basotho Wars",p:"1824-1880",c:"#8a7a3a"},
+  ZULU:{l:"Anglo-Zulu War",p:"1879-1884",c:"#aa3a3a"},
+  BOER1:{l:"First Boer War",p:"1880-1881",c:"#8a6a4a"},
+  BOER:{l:"Second Anglo-Boer War",p:"1899-1902",c:"#3a5aaa"},
+  OTHER:{l:"Other Conflicts",p:"1779-1915",c:"#5a5a5a"}
+};
+var ORDER=["CAPE","VOORTREK","FRONTIER","BASOTHO","ZULU","BOER1","BOER","OTHER"];
+var cur=0, reading=false, cache={}, drawerBuilt=false;
+
+function eid(id){ return document.getElementById(id); }
+
+// Event listeners - all attached via addEventListener, no inline onclick
+eid("open-btn").addEventListener("click", function(){ openViewer(0); });
+eid("ham").addEventListener("click", openDrawer);
+eid("d-close").addEventListener("click", closeDrawer);
+eid("overlay").addEventListener("click", closeDrawer);
+eid("rbtn").addEventListener("click", toggleRead);
+eid("stop-btn").addEventListener("click", stopRead);
+eid("print-btn").addEventListener("click", function(){ window.print(); });
+eid("d-q").addEventListener("input", function(){ filterDrawer(this.value); });
+
+// Nav buttons use event delegation - no inline onclick needed
+eid("art").addEventListener("click", function(e){
+  var t = e.target;
+  if(t.classList.contains("nbtn")){
+    var idx = parseInt(t.getAttribute("data-idx"));
+    if(!isNaN(idx)) renderBattle(idx);
+  }
+});
+
+// Build drawer contents
+function buildDrawer(){
+  if(drawerBuilt) return;
+  drawerBuilt = true;
+  var nav = eid("d-nav");
+  var grp = {};
+  B.forEach(function(b, i){ 
+    if(!grp[b.w]) grp[b.w] = []; 
+    grp[b.w].push({b:b, i:i}); 
+  });
+  ORDER.forEach(function(war){
+    if(!grp[war]) return;
+    var ch = CH[war] || {l:war, p:"", c:"#888"};
+    // Chapter heading
+    var hdr = document.createElement("div");
+    hdr.className = "d-ch";
+    hdr.style.color = ch.c;
+    hdr.innerHTML = "<span>" + ch.l + "</span><span class='d-ch-n' style='color:" + ch.c + "'>" + grp[war].length + "</span>";
+    // Battle list
+    var list = document.createElement("div");
+    list.className = "d-list";
+    hdr.addEventListener("click", function(){
+      list.style.display = list.style.display === "block" ? "none" : "block";
+    });
+    grp[war].forEach(function(item){
+      var a = document.createElement("div");
+      a.className = "d-item";
+      a.setAttribute("data-i", String(item.i));
+      a.setAttribute("data-n", item.b.n.toLowerCase());
+      a.setAttribute("data-y", String(item.b.y));
+      a.innerHTML = item.b.n + "<span class='d-yr'>" + item.b.y + "</span>";
+      a.addEventListener("click", function(){
+        closeDrawer();
+        renderBattle(parseInt(a.getAttribute("data-i")));
+      });
+      list.appendChild(a);
+    });
+    nav.appendChild(hdr);
+    nav.appendChild(list);
+  });
+}
+
+function openDrawer(){
+  buildDrawer();
+  eid("overlay").style.display = "block";
+  eid("drawer").classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeDrawer(){
+  eid("overlay").style.display = "none";
+  eid("drawer").classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function filterDrawer(q){
+  var term = q.toLowerCase().trim();
+  var items = document.querySelectorAll(".d-item");
+  for(var i=0; i<items.length; i++){
+    var el = items[i];
+    var show = !term || 
+      el.getAttribute("data-n").indexOf(term) > -1 || 
+      el.getAttribute("data-y").indexOf(term) > -1;
+    el.classList.toggle("hidden", !show);
+    if(show && term){
+      el.parentElement.style.display = "block";
+    }
+  }
+}
+
+function openViewer(index){
+  eid("cover").style.display = "none";
+  eid("viewer").classList.add("show");
+  renderBattle(index);
+}
+
+function renderBattle(index){
+  cur = index;
+  stopRead();
+  var b = B[index];
+  var ch = CH[b.w] || {l:b.w, p:"", c:"#666"};
+  var pct = Math.round(((index+1)/B.length)*100);
+  eid("prog").style.width = pct + "%";
+  eid("tb-t").textContent = b.n;
+  var murl = "https://www.google.com/maps?q=" + b.lat + "," + b.lon;
+  var yurl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(b.n + " South Africa battle history");
+  var ypl  = "https://www.youtube.com/playlist?list=PLcMqTypPJHD0fmxL3sQZiay3SGJbYIvJi";
+  var prevIdx = index - 1;
+  var nextIdx = index + 1;
+  var prevDis = index === 0 ? " disabled" : "";
+  var nextDis = index === B.length-1 ? " disabled" : "";
+  // Build article HTML safely using DOM text nodes where possible
+  var art = eid("art");
+  art.innerHTML = "";
+  // War tag
+  var wt = document.createElement("div");
+  wt.className = "war-tag";
+  wt.style.color = ch.c;
+  wt.textContent = ch.l + (ch.p ? " · " + ch.p : "");
+  art.appendChild(wt);
+  // Title
+  var title = document.createElement("h1");
+  title.className = "btitle";
+  title.textContent = b.n;
+  art.appendChild(title);
+  // Year
+  var yr = document.createElement("div");
+  yr.className = "byear";
+  yr.textContent = b.y;
+  art.appendChild(yr);
+  // Rule
+  var rule = document.createElement("div");
+  rule.className = "a-rule";
+  art.appendChild(rule);
+  // Image area
+  var imgArea = document.createElement("div");
+  imgArea.id = "img-area";
+  art.appendChild(imgArea);
+  // Summary
+  var summ = document.createElement("div");
+  summ.className = "summ";
+  summ.textContent = b.d;
+  art.appendChild(summ);
+  // Ornament
+  var orn = document.createElement("div");
+  orn.className = "orn";
+  orn.innerHTML = "&#10022; &#10022; &#10022;";
+  art.appendChild(orn);
+  // Wiki area
+  var wikiArea = document.createElement("div");
+  wikiArea.id = "wiki-area";
+  wikiArea.innerHTML = '<p class="load-txt">Loading full article from Wikipedia...</p>';
+  art.appendChild(wikiArea);
+  // Info box
+  var info = document.createElement("div");
+  info.className = "info";
+  info.innerHTML = 
+    "<h4>&#128205; Location &amp; Details</h4>" +
+    "<div class='irow'><span class='ilbl'>Battle</span><span class='ival'>" + b.n + "</span></div>" +
+    "<div class='irow'><span class='ilbl'>Year</span><span class='ival'>" + b.y + "</span></div>" +
+    "<div class='irow'><span class='ilbl'>War</span><span class='ival'>" + ch.l + "</span></div>" +
+    "<div class='irow'><span class='ilbl'>GPS Coordinates</span><span class='ival'>" + b.lat + "&deg;S, " + b.lon + "&deg;E</span></div>" +
+    "<div class='irow'><span class='ilbl'>View on Map</span><a class='mlink' href='" + murl + "' target='_blank'>Open Google Maps &rarr;</a></div>";
+  art.appendChild(info);
+  // YouTube buttons
+  var ytWrap = document.createElement("div");
+  ytWrap.className = "yt-wrap";
+  var ytBtn = document.createElement("a");
+  ytBtn.className = "yt-btn";
+  ytBtn.href = yurl;
+  ytBtn.target = "_blank";
+  ytBtn.innerHTML = "&#9654; Watch on YouTube";
+  var ytBtn2 = document.createElement("a");
+  ytBtn2.className = "yt-btn yt-btn2";
+  ytBtn2.href = ypl;
+  ytBtn2.target = "_blank";
+  ytBtn2.innerHTML = "&#9654; History Africa Battlefields Series";
+  ytWrap.appendChild(ytBtn);
+  ytWrap.appendChild(ytBtn2);
+  art.appendChild(ytWrap);
+  // Nav buttons - use data-idx attribute, click handled by delegation
+  var navRow = document.createElement("div");
+  navRow.className = "nav-row";
+  var prevBtn = document.createElement("button");
+  prevBtn.className = "nbtn";
+  prevBtn.setAttribute("data-idx", String(prevIdx));
+  if(index === 0) prevBtn.disabled = true;
+  prevBtn.innerHTML = "&#9666; Previous";
+  var nextBtn = document.createElement("button");
+  nextBtn.className = "nbtn";
+  nextBtn.setAttribute("data-idx", String(nextIdx));
+  if(index === B.length-1) nextBtn.disabled = true;
+  nextBtn.innerHTML = "Next &#9656;";
+  navRow.appendChild(prevBtn);
+  navRow.appendChild(nextBtn);
+  art.appendChild(navRow);
+  window.scrollTo(0, 0);
+  // Load Wikipedia
+  fetchWiki(b, function(res){
+    if(cur !== index) return;
+    var ia = eid("img-area");
+    if(ia && res.img){
+      var img = document.createElement("img");
+      img.className = "hero-img";
+      img.src = res.img;
+      img.alt = b.n;
+      img.onerror = function(){ ia.style.display = "none"; };
+      var cap = document.createElement("div");
+      cap.className = "img-cap";
+      cap.textContent = "Historical image: " + b.n;
+      ia.appendChild(img);
+      ia.appendChild(cap);
+    }
+    var wa = eid("wiki-area");
+    if(wa){
+      if(res.text && res.text.length > 80){
+        var paras = res.text.split("\n\n").filter(function(p){ return p.trim().length > 0; });
+        wa.innerHTML = "";
+        var div = document.createElement("div");
+        div.className = "full";
+        paras.forEach(function(p){
+          var el = document.createElement("p");
+          el.textContent = p.trim();
+          div.appendChild(el);
+        });
+        wa.appendChild(div);
+      } else {
+        wa.innerHTML = "<p class='err-txt'>No Wikipedia article found for this battle.<br/>" +
+          "<a href='https://en.wikipedia.org/wiki/Special:Search?search=" + encodeURIComponent(b.n) + 
+          "' target='_blank' style='color:#8b1a1a'>Search Wikipedia &rarr;</a></p>";
+      }
+    }
+  });
+}
+
+// Wikipedia fetch
+function fetchWiki(b, cb){
+  if(cache[b.t]){ cb(cache[b.t]); return; }
+  var vs = makeVariants(b.t, b.n);
+  tryVariant(vs, 0, b, cb);
+}
+
+function makeVariants(t, name){
+  var v = [t];
+  var s = t.replace(/\s*\(.*?\)\s*/g, "").trim();
+  if(s && s !== t) v.push(s);
+  var np = t.split("'").join("").trim();
+  if(np !== t) v.push(np);
+  if(t.toLowerCase().indexOf("battle of") !== 0) v.push("Battle of " + t);
+  var tl2 = t.toLowerCase();
+  var pl = tl2.indexOf("battle of ") === 0 ? t.substring(10).trim() : t;
+  if(pl !== t) v.push(pl);
+  v.push(name);
+  var seen = {};
+  return v.filter(function(x){ if(seen[x]) return false; seen[x]=true; return true; });
+}
+
+function tryVariant(vs, idx, b, cb){
+  if(idx >= vs.length){
+    doSearch(b, cb);
+    return;
+  }
+  fetchTitle(vs[idx], function(res){
+    if(res.text){ cache[b.t] = res; cb(res); }
+    else { tryVariant(vs, idx+1, b, cb); }
+  });
+}
+
+function doSearch(b, cb){
+  var url = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&list=search&srsearch=" + encodeURIComponent(b.n) + "&srlimit=3";
+  fetch(url)
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      var results = (d && d.query && d.query.search) || [];
+      trySearch(results, 0, b, cb);
+    })
+    .catch(function(){ cb({text:"", img:""}); });
+}
+
+function trySearch(results, idx, b, cb){
+  if(idx >= results.length){ cb({text:"", img:""}); return; }
+  fetchTitle(results[idx].title, function(res){
+    if(res.text){ cache[b.t] = res; cb(res); }
+    else { trySearch(results, idx+1, b, cb); }
+  });
+}
+
+function fetchTitle(title, cb){
+  var url = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query" +
+    "&redirects=1&prop=extracts%7Cpageimages&explaintext=1&piprop=thumbnail&pithumbsize=800" +
+    "&titles=" + encodeURIComponent(title);
+  fetch(url, {headers:{"Accept":"application/json"}})
+    .then(function(r){ return r.json(); })
+    .then(function(data){
+      var pages = (data && data.query && data.query.pages) || {};
+      var k = Object.keys(pages)[0];
+      if(!k || k === "-1"){ cb({text:"", img:""}); return; }
+      var pg = pages[k];
+      if(!pg || pg.missing !== undefined){ cb({text:"", img:""}); return; }
+      var text = pg.extract || "";
+      var img = "";
+      if(pg.thumbnail && pg.thumbnail.source){
+        var src = pg.thumbnail.source;
+        if(src.indexOf("http://") === 0){
+          src = "https://" + src.substring(7);
+        }
+        img = src;
+      }
+      cb(text.length > 80 ? {text:text, img:img} : {text:"", img:""});
+    })
+    .catch(function(){ cb({text:"", img:""}); });
+}
+
+function getReadText(){
+  var b = B[cur];
+  var wa = eid("wiki-area");
+  var txt = ((wa ? wa.innerText || wa.textContent : "") || "").slice(0, 4000);
+  return b.n + ". Year " + b.y + ". " + b.d + ". " + txt;
+}
+
+function toggleRead(){
+  if(reading){ stopRead(); return; }
+
+  // Inside app WebView — use native speech
+  if(window.ReactNativeWebView){
+    var text = getReadText();
+    window.ReactNativeWebView.postMessage(JSON.stringify({ type: "SPEAK", text: text }));
+    reading = true;
+    eid("abar").classList.add("show");
+    eid("a-t").textContent = "Reading: " + B[cur].n;
+    eid("rbtn").innerHTML = "&#9632; Stop";
+    return;
+  }
+
+  // Browser — must call speak() synchronously in the tap handler.
+  // Android Chrome drops (stays silent on) long utterances, so the text is read in
+  // short sentence chunks: the first one starts right here, the rest follow on "end".
+  if(!window.speechSynthesis){
+    alert("Text-to-speech is not supported. Open this file in Chrome.");
+    return;
+  }
+
+  var chunks = ttsChunks(getReadText());
+  window.speechSynthesis.cancel();
+  var token = (window._ttsToken = (window._ttsToken || 0) + 1);
+  var idx = 0;
+
+  function say(){
+    if(token !== window._ttsToken) return;
+    if(idx >= chunks.length){ stopRead(); return; }
+    var u = new SpeechSynthesisUtterance(chunks[idx++]);
+    u.rate = 0.85;
+    u.lang = "en";
+    u.onend = say;
+    u.onerror = function(ev){
+      if(ev && (ev.error === "interrupted" || ev.error === "canceled")) return;
+      stopRead();
+    };
+    window.speechSynthesis.speak(u);
+  }
+
+  reading = true;
+  eid("abar").classList.add("show");
+  eid("a-t").textContent = "Reading: " + B[cur].n;
+  eid("rbtn").innerHTML = "&#9632; Stop";
+  say();
+}
+
+function ttsChunks(t){
+  var parts = String(t).replace(/\s+/g, " ").match(/[^.!?]+[.!?]*\s*/g) || [String(t)];
+  var out = [], cur2 = "";
+  parts.forEach(function(s){
+    if((cur2 + s).length > 200){
+      if(cur2) out.push(cur2.trim());
+      cur2 = "";
+      if(s.length > 200){ for(var i = 0; i < s.length; i += 200) out.push(s.slice(i, i + 200)); return; }
+    }
+    cur2 += s;
+  });
+  if(cur2.trim()) out.push(cur2.trim());
+  return out;
+}
+
+function stopRead(){
+  window._ttsToken = (window._ttsToken || 0) + 1;
+  if(window._ttsTick){ clearInterval(window._ttsTick); window._ttsTick = null; }
+  if(window.ReactNativeWebView){
+    window.ReactNativeWebView.postMessage(JSON.stringify({ type: "STOP" }));
+  }
+  try { if(window.speechSynthesis) window.speechSynthesis.cancel(); } catch(e){}
+  reading = false;
+  eid("abar").classList.remove("show");
+  var r = eid("rbtn");
+  if(r) r.innerHTML = "&#9654; Read";
+}
+</script>
+</body>
+</html>

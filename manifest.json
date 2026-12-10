@@ -1,0 +1,16 @@
+{
+  "name": "Historical Battlefields of South Africa",
+  "short_name": "SA Battlefields",
+  "description": "Discover the battlefields of South Africa: nearby battles, map, tour mode, route mode and a field guide.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f3ead7",
+  "theme_color": "#3a2612",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
