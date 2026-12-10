@@ -1,7 +1,420 @@
 {
  "schema": 1,
- "lastChange": null,
+ "lastChange": "2026-12-10T06:21:21.196Z",
  "videos": [],
- "discovered": [],
- "changes": []
+ "discovered": [
+  {
+   "qid": "Q4677294",
+   "name": "Action of 21 April 1806",
+   "lat": -30.75,
+   "lon": 30.08333333,
+   "year": 1806,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Action of 21 April 1806",
+   "itemUrl": "https://en.wikipedia.org/wiki/Action_of_21_April_1806",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "21 april"
+   ]
+  },
+  {
+   "qid": "Q2888144",
+   "name": "Battle of Biddulphsberg",
+   "lat": -28.31666667,
+   "lon": 27.6,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Biddulphsberg",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Biddulphsberg",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "biddulphsberg"
+   ]
+  },
+  {
+   "qid": "Q2888184",
+   "name": "Battle of Bothaville",
+   "lat": -27.383,
+   "lon": 26.617,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Bothaville",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bothaville",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "bothaville"
+   ]
+  },
+  {
+   "qid": "Q2887933",
+   "name": "Battle of Elands River",
+   "lat": -31.85083333,
+   "lon": 26.16777778,
+   "year": 1901,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Elands River (1901)",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Elands_River_(1901)",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "elands river"
+   ]
+  },
+  {
+   "qid": "Q2888693",
+   "name": "Battle of Groenkloof",
+   "lat": -32.31555556,
+   "lon": 24.97,
+   "year": 1901,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Groenkloof",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Groenkloof",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "groenkloof"
+   ]
+  },
+  {
+   "qid": "Q4871369",
+   "name": "Battle of Kakamas",
+   "lat": -28.8,
+   "lon": 20.65,
+   "year": 1915,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Battle of Kakamas",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Kakamas",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "kakamas"
+   ]
+  },
+  {
+   "qid": "Q2889405",
+   "name": "Battle of Mostertshoek",
+   "lat": -29.65,
+   "lon": 26.16666667,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Mostertshoek",
+   "itemUrl": "https://www.wikidata.org/wiki/Q2889405",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "mostertshoek"
+   ]
+  },
+  {
+   "qid": "Q2889803",
+   "name": "Battle of Roodewal",
+   "lat": -27.29861111,
+   "lon": 27.52222222,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Roodewal",
+   "itemUrl": "https://www.wikidata.org/wiki/Q2889803",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "roodewal"
+   ]
+  },
+  {
+   "qid": "Q4872243",
+   "name": "Battle of Saldanha Bay",
+   "lat": -33.01666667,
+   "lon": 17.95,
+   "year": 1781,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Battle of Saldanha Bay (1781)",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Saldanha_Bay_(1781)",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "saldanha bay"
+   ]
+  },
+  {
+   "qid": "Q2889933",
+   "name": "Battle of Sanna's Post",
+   "lat": -29.15709722,
+   "lon": 26.53555556,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Sanna's Post",
+   "itemUrl": "https://en.wikipedia.org/wiki/Sanna%27s_Post",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "sanna s post"
+   ]
+  },
+  {
+   "qid": "Q2890273",
+   "name": "Battle of Tweebosch",
+   "lat": -26.55,
+   "lon": 25,
+   "year": 1902,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Tweebosch",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Tweebosch",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "tweebosch"
+   ]
+  },
+  {
+   "qid": "Q736490",
+   "name": "Battle of Vaal Krantz",
+   "lat": -28.675277777,
+   "lon": 29.630833333,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Vaal Krantz",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Vaal_Krantz",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z"
+  },
+  {
+   "qid": "Q130484973",
+   "name": "Battle of Veertien Strome",
+   "lat": -28.093052777,
+   "lon": 24.876827777,
+   "year": null,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Battle of Veertien Strome",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Veertien_Strome",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "veertien strome"
+   ]
+  },
+  {
+   "qid": "Q2838906",
+   "name": "Battle of Ventersdorp",
+   "lat": -26.319,
+   "lon": 26.822,
+   "year": 1991,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Battle of Ventersdorp",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Ventersdorp",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "ventersdorp"
+   ]
+  },
+  {
+   "qid": "Q2890347",
+   "name": "Battle of Vlakfontein",
+   "lat": -29.4667,
+   "lon": 26.2833,
+   "year": 1901,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Vlakfontein",
+   "itemUrl": "https://www.wikidata.org/wiki/Q2890347",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "vlakfontein"
+   ]
+  },
+  {
+   "qid": "Q2889913",
+   "name": "Battle of Zand River",
+   "lat": -28.7,
+   "lon": 26.46666667,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Zand River",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Zand_River",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "zand river"
+   ]
+  },
+  {
+   "qid": "Q5123963",
+   "name": "Bloody Sunday",
+   "lat": -28.9825,
+   "lon": 25.093055555,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Bloody Sunday (1900)",
+   "itemUrl": "https://en.wikipedia.org/wiki/Bloody_Sunday_(1900)",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "bloody sunday"
+   ]
+  },
+  {
+   "qid": "Q1497947",
+   "name": "Hornkranz massacre",
+   "lat": -23.365,
+   "lon": 16.4325,
+   "year": 1893,
+   "war": "OTHER",
+   "description": "",
+   "wikiTitle": "Hornkranz massacre",
+   "itemUrl": "https://en.wikipedia.org/wiki/Hornkranz_massacre",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-10T06:21:21.196Z",
+   "_keys": [
+    "hornkranz massacre"
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q130484973",
+   "text": "New battlefield found: Battle of Veertien Strome"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q1497947",
+   "text": "New battlefield found: Hornkranz massacre (1893)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2838906",
+   "text": "New battlefield found: Battle of Ventersdorp (1991)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2887933",
+   "text": "New battlefield found: Battle of Elands River (1901)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2888144",
+   "text": "New battlefield found: Battle of Biddulphsberg (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2888184",
+   "text": "New battlefield found: Battle of Bothaville (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2888693",
+   "text": "New battlefield found: Battle of Groenkloof (1901)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2889405",
+   "text": "New battlefield found: Battle of Mostertshoek (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2889803",
+   "text": "New battlefield found: Battle of Roodewal (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2889913",
+   "text": "New battlefield found: Battle of Zand River (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2889933",
+   "text": "New battlefield found: Battle of Sanna's Post (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2890273",
+   "text": "New battlefield found: Battle of Tweebosch (1902)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q2890347",
+   "text": "New battlefield found: Battle of Vlakfontein (1901)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q4677294",
+   "text": "New battlefield found: Action of 21 April 1806 (1806)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q4871369",
+   "text": "New battlefield found: Battle of Kakamas (1915)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q4872243",
+   "text": "New battlefield found: Battle of Saldanha Bay (1781)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q5123963",
+   "text": "New battlefield found: Bloody Sunday (1900)"
+  },
+  {
+   "date": "2026-12-10T06:21:21.196Z",
+   "type": "battle",
+   "ref": "Q736490",
+   "text": "New battlefield found: Battle of Vaal Krantz (1900)"
+  }
+ ]
 }
