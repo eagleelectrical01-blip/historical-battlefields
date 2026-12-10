@@ -176,6 +176,8 @@ label.check input{width:20px;height:20px}
       <label class="field">Minimum speed (km/h)<input id="tSpeed" type="number" min="0" step="1" value="2"></label>
       <label class="check"><input id="tAwake" type="checkbox" checked> Keep the screen awake</label>
       <label class="check"><input id="tVoice" type="checkbox" checked> Speak announcements aloud</label>
+      <div class="note" id="voiceNote" style="margin:4px 0 6px">Voice: your phone's built-in voice.</div>
+      <button class="btn sm dark" id="voiceOffline" data-act="voiceOffline" hidden>⬇ Save voice for offline use</button>
       <div class="row" style="margin-top:12px">
         <button class="btn primary" id="tourToggle" data-act="tourToggle">▶ Start Tour Mode</button>
         <button class="btn dark" data-act="tourReset">Reset announcements</button>
@@ -361,7 +363,59 @@ function chunkText(t) {
   if (cur.trim()) out.push(cur.trim());
   return out;
 }
-function stopSpeak() { TTS.token++; TTS.q = []; TTS.id = null; try { speechSynthesis.cancel(); } catch (e) {} paintReadButtons(); }
+/* Human voice: pre-recorded Microsoft neural clips (audio/manifest.json, made by scripts/maak_stem.py). Phone voice is the backup. */
+var VOICE = { man: null, audio: null, url: null, unlocked: false };
+var SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function loadVoiceManifest() {
+  fetch("audio/manifest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    VOICE.man = (m && m.clips && Object.keys(m.clips).length) ? m : null; paintVoiceNote();
+  }).catch(function () { VOICE.man = null; paintVoiceNote(); });
+}
+function clipFile(name) { return VOICE.man && VOICE.man.clips[name] || null; }
+function unlockAudio() {
+  if (VOICE.unlocked) return; VOICE.unlocked = true;
+  try { VOICE.audio = VOICE.audio || new Audio(); VOICE.audio.src = SILENT_WAV; var p = VOICE.audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+}
+function stopClip() {
+  try { if (VOICE.audio) { VOICE.audio.onended = null; VOICE.audio.onerror = null; VOICE.audio.pause(); } } catch (e) {}
+}
+function playClip(file, id, fallbackText) {
+  stopSpeak(); TTS.id = id || "x"; var tok = TTS.token; paintReadButtons();
+  function failover() { if (tok !== TTS.token) return; if (fallbackText) speak(fallbackText, id); else { TTS.id = null; paintReadButtons(); } }
+  var a = VOICE.audio || (VOICE.audio = new Audio());
+  fetch("audio/" + file).then(function (r) { if (!r.ok) throw new Error("clip"); return r.blob(); }).then(function (bl) {
+    if (tok !== TTS.token) return;
+    if (VOICE.url) { try { URL.revokeObjectURL(VOICE.url); } catch (e) {} }
+    VOICE.url = URL.createObjectURL(bl);
+    a.onended = function () { if (tok === TTS.token) { TTS.id = null; paintReadButtons(); } };
+    a.onerror = failover;
+    a.src = VOICE.url;
+    return a.play();
+  }).catch(failover);
+}
+function sayBattle(b, id, fallbackText) {
+  var f = clipFile(b.name);
+  if (f) playClip(f, id, fallbackText); else speak(fallbackText, id);
+}
+function paintVoiceNote() {
+  var n = $("#voiceNote"); if (!n) return;
+  var btn = $("#voiceOffline"); if (btn) btn.hidden = !VOICE.man;
+  n.textContent = VOICE.man
+    ? "Voice: " + (VOICE.man.label || VOICE.man.voice) + " (human recordings for " + Object.keys(VOICE.man.clips).length + " battlefields). Anything without a recording uses your phone's voice."
+    : "Voice: your phone's built-in voice. Human recordings have not been added yet.";
+}
+function voiceOffline() {
+  if (!VOICE.man) return;
+  var files = Object.keys(VOICE.man.clips).map(function (k) { return VOICE.man.clips[k]; }), i = 0, bad = 0, n = $("#voiceNote"), btn = $("#voiceOffline");
+  if (btn) btn.disabled = true;
+  function next() {
+    if (i >= files.length) { n.textContent = bad ? "Saved " + (files.length - bad) + " of " + files.length + ". Connect and tap again to finish." : "All " + files.length + " recordings saved. The voice now works without a signal."; if (btn) btn.disabled = false; return; }
+    n.textContent = "Saving voice for offline use… " + (i + 1) + " of " + files.length;
+    fetch("audio/" + files[i++]).then(function (r) { if (!r.ok) bad++; return r.arrayBuffer(); }).catch(function () { bad++; }).then(next);
+  }
+  next();
+}
+function stopSpeak() { TTS.token++; TTS.q = []; TTS.id = null; stopClip(); try { speechSynthesis.cancel(); } catch (e) {} paintReadButtons(); }
 function speak(text, id) {
   if (!("speechSynthesis" in window)) { toast("This browser cannot read aloud."); return; }
   stopSpeak(); TTS.id = id || "x"; TTS.q = chunkText(text); paintReadButtons(); nextChunk(TTS.token);
@@ -485,6 +539,7 @@ function readItem(id) {
   if (TTS.id === id) { stopSpeak(); return; }
   var b = byId(id); if (!b) return;
   var key = b.wikiTitle || b.name, r = wikiCache.get(key), txt = b.name + ". " + (b.description || "");
+  if (clipFile(b.name)) { sayBattle(b, id, txt); return; }
   if (r && r.text) {
     var intro = r.text.split(/\n+/).filter(function (l) { return l.trim() && !/^=+/.test(l); }).join(" ");
     txt = b.name + ". " + intro.slice(0, 1500);
@@ -658,7 +713,12 @@ function tourToggle() {
   var m = secureCheck(); if (m) { tourStatus(m); $("#tourStatus").className = "status err"; return; }
   $("#tourStatus").className = "status";
   var cfg = tourCfg();
-  if (cfg.voice && "speechSynthesis" in window) { try { var u = new SpeechSynthesisUtterance("Tour mode started."); if (TTS.voice) u.voice = TTS.voice; speechSynthesis.speak(u); } catch (e) {} }
+  unlockAudio();
+  if (cfg.voice) {
+    var tf = VOICE.man && VOICE.man.system && VOICE.man.system.tour_started;
+    if (tf) playClip(tf, "tourmsg", "Tour mode started.");
+    else if ("speechSynthesis" in window) { try { var u = new SpeechSynthesisUtterance("Tour mode started."); if (TTS.voice) u.voice = TTS.voice; speechSynthesis.speak(u); } catch (e) {} }
+  }
   T.on = true; T.prev = null;
   T.watch = navigator.geolocation.watchPosition(onTourPos, function (e) { tourStatus("GPS: " + geoErr(e)); $("#tourStatus").className = "status err"; }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 30000 });
   if (cfg.awake) wake(true);
@@ -694,7 +754,7 @@ function announce(b, d, cfg) {
   bn.innerHTML = "<b>🔔 " + esc(b.name) + "</b><div class='note'>" + fmtKm(d) + " away" + (b.year ? " · " + esc(b.year) : "") + "</div><p class='desc'>" + esc(b.description || "") + "</p>" +
     '<div class="actions"><button class="btn sm" data-act="detail" data-id="' + esc(b.id) + '">Tell me more</button><button class="btn sm" data-act="map" data-id="' + esc(b.id) + '">📍 Map</button><button class="btn sm dark" data-act="closeBanner">Dismiss</button></div>';
   try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
-  if (cfg.voice) speak(b.name + ". " + fmtKm(d).replace("km", "kilometres") + " away. " + (b.description || ""), "tour");
+  if (cfg.voice) sayBattle(b, "tour", b.name + ". " + fmtKm(d).replace("km", "kilometres") + " away. " + (b.description || ""));
 }
 function renderTourLog() {
   $("#tourLog").innerHTML = T.log.length ? T.log.map(function (l) { return '<div class="chg">' + esc(l.name) + " <small>" + new Date(l.ts).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" }) + "</small></div>"; }).join("") : "Nothing yet.";
@@ -877,6 +937,7 @@ function share() {
   else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast("Link copied — paste it into WhatsApp"); });
   else toast(data.url);
 }
+loadVoiceManifest();
 if ("serviceWorker" in navigator) {
   var hadController = !!navigator.serviceWorker.controller;
   navigator.serviceWorker.register("sw.js").catch(function () {});
@@ -906,6 +967,7 @@ var ACT = {
   mapLocate: function () { locate().then(function (ok) { if (ok && S.map) S.map.setView([S.pos.lat, S.pos.lon], 10); }); },
   mapFit: function () { S._fitted = false; drawMap(); },
   tourToggle: tourToggle,
+  voiceOffline: voiceOffline,
   tourReset: function () { T.announced = {}; T.log = []; store.set("bh_tour_ann", {}); store.set("bh_tour_log", []); renderTourLog(); toast("Announcements cleared."); },
   routeMyStart: function () {
     initRoute(); locate().then(function (ok) { if (ok) { setRoutePt("start", S.pos.lat, S.pos.lon); R.map.setView([S.pos.lat, S.pos.lon], 8); } else toast("Could not get your location."); });
@@ -918,6 +980,7 @@ var ACT = {
   install: function () { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; $("#installBtn").hidden = true; } }
 };
 document.addEventListener("click", function (e) {
+  unlockAudio();
   var el = e.target.closest("[data-act]"); if (el) { var fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); fn(el.dataset.id, el, e); } return; }
   var chip = e.target.closest(".chip"); if (chip) { S.war = chip.dataset.war; S.shown = 30; renderHome(); return; }
   var nb = e.target.closest("#nav button"); if (nb) showView(nb.dataset.view);

@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Historical Battlefields of South Africa</title>
+<meta name="theme-color" content="#3a2612">
+<meta name="description" content="Discover the battlefields of South Africa: nearby battles, map, tour mode, route mode and a field guide.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SA Battlefields">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<style>
+:root{--bg:#f3ead7;--card:#fffaf0;--ink:#2b1d0e;--muted:#6f5f49;--line:#dccfae;--brown:#7a4b1e;--dark:#3a2612;--green:#2f5d34;--red:#8e2a1d;--gold:#b88a1e;--blue:#1f5f8b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;margin:0}
+button,select,input{font:inherit}
+#top{background:var(--dark);color:#f5e9cf;display:flex;align-items:center;gap:8px;padding:8px 10px;padding-top:max(8px,env(safe-area-inset-top))}
+#top h1{font-size:15px;line-height:1.15;flex:1;letter-spacing:.2px}
+.hbtn{position:relative;background:#5a3c1c;color:#fff;border:0;border-radius:10px;min-width:40px;height:40px;font-size:18px;cursor:pointer}
+.hbtn .badge{position:absolute;top:-4px;right:-4px;background:#d9361f;color:#fff;font:700 11px/1 system-ui;border-radius:10px;padding:3px 5px;min-width:18px;text-align:center}
+#main{flex:1;min-height:0;position:relative}
+.view{position:absolute;inset:0;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.view.active{display:block}
+.view.fill.active{display:flex;flex-direction:column;overflow:hidden}
+.wrap{max-width:760px;margin:0 auto;padding:10px 12px 24px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+.panel h2{font-size:18px;margin-bottom:6px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.status{color:var(--muted);font-size:14px;margin-top:6px}
+.status.err{color:var(--red);font-weight:600}
+.btn{background:#e7d9b6;color:var(--ink);border:1px solid #cdb98a;border-radius:10px;padding:10px 14px;min-height:42px;cursor:pointer;font-weight:600}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}
+.btn.danger{background:var(--red);border-color:var(--red);color:#fff}
+.btn.dark{background:#3b3b3b;border-color:#3b3b3b;color:#fff}
+.btn.sm{padding:6px 10px;min-height:34px;font-size:14px}
+.btn:disabled{opacity:.5}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+a.btn.yt{background:#c4161c;border-color:#c4161c;color:#fff}
+input[type=search],input[type=number],select{width:100%;padding:10px;border:1px solid #cdb98a;border-radius:10px;background:#fff;color:var(--ink);min-height:42px}
+select{width:auto}
+label.field{display:block;font-size:14px;color:var(--muted);margin-top:8px}
+label.check{display:flex;gap:8px;align-items:center;margin-top:10px;font-size:15px}
+label.check input{width:20px;height:20px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid #cdb98a;background:#fff;border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.chip.on{background:var(--brown);border-color:var(--brown);color:#fff}
+.count{font-size:14px;color:var(--muted);margin:4px 2px 8px}
+.card{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--wc,#888);border-radius:12px;padding:12px;margin-bottom:10px}
+.card.new{box-shadow:0 0 0 2px #e49b1b inset}
+.card-top{display:flex;gap:8px;align-items:flex-start}
+.card h3{font-size:17px;flex:1}
+.star{background:none;border:0;font-size:24px;line-height:1;cursor:pointer;color:var(--gold);padding:2px 4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--muted);margin:3px 0 6px}
+.tag{background:#eadfc2;border-radius:6px;padding:1px 7px;font-size:12px;color:#4a3a22}
+.tag.war{background:var(--wc,#888);color:#fff}
+.tag.new{background:#e49b1b;color:#2b1d0e;font-weight:700}
+.tag.vid{background:#c4161c;color:#fff}
+.desc{margin:4px 0 8px;font-size:15px}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.vids{margin-top:8px;display:flex;flex-direction:column;gap:4px}
+.vids a{font-size:14px;color:#a3121a;text-decoration:none}
+.more{margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+.more img{width:100%;max-height:260px;object-fit:cover;border-radius:10px;margin-bottom:8px}
+.wikitext{font-size:15px}
+.wikitext.collapsed{max-height:190px;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent)}
+.wikitext h4{margin:12px 0 4px;font-size:16px}
+.wikitext p{margin:6px 0}
+.note{font-size:13px;color:var(--muted)}
+.warnbox{background:#fff1cf;border:1px solid #e3c36a;border-radius:10px;padding:10px;font-size:14px;margin-bottom:12px}
+#nav{display:flex;background:var(--dark);padding-bottom:env(safe-area-inset-bottom)}
+#nav button{flex:1;background:none;border:0;color:#cdbb97;padding:7px 2px 6px;font-size:10.5px;cursor:pointer;position:relative}
+#nav button span{display:block;font-size:20px;line-height:1.1}
+#nav button.on{color:#fff;background:#52371a}
+#nav .badge{position:absolute;top:2px;left:55%;background:#d9361f;color:#fff;font:700 10px/1 system-ui;border-radius:9px;padding:2px 5px}
+.toolbar{display:flex;gap:6px;padding:8px;background:var(--card);border-bottom:1px solid var(--line);align-items:center;flex-wrap:wrap}
+.toolbar select{max-width:100%}
+#rDest{flex:1 1 100%;width:100%}
+#map,#routeMap{flex:1;min-height:200px;z-index:0}
+#routeMap{flex:none;height:42%}
+#routeInfo{flex:1;overflow-y:auto;padding:10px 12px}
+.leaflet-popup-content button{margin-top:6px}
+.stop{display:flex;gap:10px;align-items:center;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:var(--card)}
+.stop .n{background:var(--brown);color:#fff;border-radius:50%;width:26px;height:26px;display:flex;align-items:center;justify-content:center;font-size:13px;flex:none}
+.stop .t{flex:1;font-size:15px}
+.stop .t small{display:block;color:var(--muted)}
+.vrow{display:flex;gap:10px;padding:8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px;background:var(--card)}
+.vrow.new{box-shadow:0 0 0 2px #e49b1b inset}
+.vrow img{width:112px;height:63px;object-fit:cover;border-radius:6px;background:#ddd;flex:none}
+.vrow .t{font-size:14px;flex:1}
+.vrow .t a{color:var(--ink);text-decoration:none;font-weight:600}
+.chg{font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.chg small{color:var(--muted)}
+#guideFrame{flex:1;border:0;width:100%;background:#fff}
+#sheet{position:fixed;inset:0;z-index:2000;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+.sheet-bg{position:absolute;inset:0;background:rgba(0,0,0,.5)}
+.sheet-body{position:relative;background:var(--bg);width:100%;max-width:760px;max-height:88%;overflow-y:auto;border-radius:18px 18px 0 0;padding:14px 12px 24px}
+.sheet-body .close{position:sticky;top:0;float:right;background:#3b3b3b;color:#fff;border:0;border-radius:50%;width:36px;height:36px;font-size:18px;cursor:pointer;z-index:2}
+#banner{position:fixed;left:8px;right:8px;top:calc(56px + env(safe-area-inset-top));z-index:1900;background:#fff3d0;border:2px solid #e49b1b;border-radius:14px;padding:12px;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#banner[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#2b2b2b;color:#fff;padding:10px 14px;border-radius:12px;z-index:3000;max-width:92%;font-size:14px;display:none}
+#toast.on{display:block}
+#toast button{margin-left:10px;background:#e49b1b;border:0;border-radius:8px;padding:4px 10px;font-weight:700}
+.hr{height:1px;background:var(--line);margin:10px 0}
+@media (min-width:900px){.card h3{font-size:18px}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <h1>Historical Battlefields of South Africa</h1>
+  <button class="hbtn" id="installBtn" data-act="install" hidden aria-label="Install app">⬇</button>
+  <button class="hbtn" data-act="share" aria-label="Share app">📤</button>
+  <button class="hbtn" data-act="openUpdates" aria-label="Updates">🔔<span class="badge" id="hdrBadge" hidden>0</span></button>
+</header>
+
+<main id="main">
+
+  <!-- NEARBY -->
+  <section class="view active" id="v-home"><div class="wrap">
+    <div class="panel">
+      <div class="row">
+        <button class="btn primary" data-act="locate">📍 Use my location</button>
+        <label class="note" style="display:flex;gap:6px;align-items:center">Within
+          <select id="radius">
+            <option value="all">All of SA</option><option value="10">10 km</option><option value="25">25 km</option>
+            <option value="50">50 km</option><option value="100">100 km</option><option value="250">250 km</option><option value="500">500 km</option>
+          </select></label>
+      </div>
+      <div id="locStatus" class="status">Location not set — showing all battlefields.</div>
+      <div class="hr"></div>
+      <input id="q" type="search" placeholder="Search battlefields…" autocomplete="off">
+      <div id="chips" class="chips"></div>
+    </div>
+    <div id="homeCount" class="count"></div>
+    <div id="list"></div>
+    <button id="moreBtn" class="btn" style="width:100%" hidden>Show more</button>
+    <div class="panel" style="margin-top:12px">
+      <h2>Not finding it?</h2>
+      <div class="note">Search Wikidata and OpenStreetMap around your location for places that are not in our list yet. Results are unverified.</div>
+      <button class="btn" style="margin-top:8px" data-act="online">🔎 Search online near me</button>
+      <div id="onlineStatus" class="status"></div>
+    </div>
+    <div class="panel">
+      <a class="btn yt" target="_blank" rel="noopener" href="https://www.youtube.com/playlist?list=PLcMqTypPJHD0fmxL3sQZiay3SGJbYIvJi">▶ History Africa Battlefields Series</a>
+    </div>
+  </div></section>
+
+  <!-- MAP -->
+  <section class="view fill" id="v-map">
+    <div class="toolbar">
+      <select id="mapWar" aria-label="Filter"></select>
+      <button class="btn sm" data-act="mapLocate">📍 Me</button>
+      <button class="btn sm" data-act="mapFit">Fit all</button>
+      <span class="note" id="mapCount"></span>
+    </div>
+    <div id="map"></div>
+  </section>
+
+  <!-- TOUR -->
+  <section class="view" id="v-tour"><div class="wrap">
+    <h2 style="margin:6px 2px 10px">Tour Mode</h2>
+    <div class="warnbox"><b>Keep this page open with the screen on.</b> A web page cannot read your GPS while the screen is off or another app is in front. Tour Mode keeps the screen awake for you (if your browser allows it). Use the Android app if you need true background tours.</div>
+    <div class="panel">
+      <div class="status" id="tourStatus">Tour Mode is off.</div>
+      <label class="field">Announce within (km)<input id="tRadius" type="number" min="0.2" step="0.1" value="2"></label>
+      <label class="field">Repeat after (minutes)<input id="tRepeat" type="number" min="1" step="1" value="30"></label>
+      <label class="check"><input id="tMove" type="checkbox" checked> Announce only when moving</label>
+      <label class="field">Minimum speed (km/h)<input id="tSpeed" type="number" min="0" step="1" value="2"></label>
+      <label class="check"><input id="tAwake" type="checkbox" checked> Keep the screen awake</label>
+      <label class="check"><input id="tVoice" type="checkbox" checked> Speak announcements aloud</label>
+      <div class="note" id="voiceNote" style="margin:4px 0 6px">Voice: your phone's built-in voice.</div>
+      <button class="btn sm dark" id="voiceOffline" data-act="voiceOffline" hidden>⬇ Save voice for offline use</button>
+      <div class="row" style="margin-top:12px">
+        <button class="btn primary" id="tourToggle" data-act="tourToggle">▶ Start Tour Mode</button>
+        <button class="btn dark" data-act="tourReset">Reset announcements</button>
+      </div>
+    </div>
+    <div class="panel"><h2>Announced so far</h2><div id="tourLog" class="note">Nothing yet.</div></div>
+  </div></section>
+
+  <!-- ROUTE -->
+  <section class="view fill" id="v-route">
+    <div class="toolbar">
+      <button class="btn sm" data-act="routeMyStart">📍 Start = me</button>
+      <label class="note"><input type="radio" name="rpick" value="start"> tap map: start</label>
+      <label class="note"><input type="radio" name="rpick" value="dest" checked> tap map: destination</label>
+      <select id="rDest" aria-label="Destination battlefield"><option value="">Destination = battlefield…</option></select>
+      <label class="note">Show within <select id="rCorr"><option>5</option><option selected>15</option><option>30</option><option>50</option></select> km</label>
+      <button class="btn sm primary" data-act="routeGo">Show route + battlefields</button>
+    </div>
+    <div id="routeMap"></div>
+    <div id="routeInfo"><div class="note">Set a start and a destination (tap the map), then press “Show route + battlefields”.</div></div>
+  </section>
+
+  <!-- FIELD GUIDE -->
+  <section class="view fill" id="v-guide">
+    <div class="toolbar"><span class="note" style="flex:1">Field Guide — all battles, full Wikipedia articles.</span><a class="btn sm" href="fieldguide.html" target="_blank" rel="noopener">Open full screen ↗</a></div>
+    <iframe id="guideFrame" title="Field Guide"></iframe>
+  </section>
+
+  <!-- UPDATES -->
+  <section class="view" id="v-updates"><div class="wrap">
+    <h2 style="margin:6px 2px 10px">Updates</h2>
+    <div class="panel">
+      <div id="updStatus" class="status" style="margin:0 0 8px">Not checked yet.</div>
+      <div class="row">
+        <button class="btn primary" data-act="checkNow">🔄 Check for updates now</button>
+      </div>
+      <label class="check"><input id="autoUpd" type="checkbox" checked> Check automatically (when the app opens and once an hour)</label>
+      <div class="note" style="margin-top:6px">New YouTube videos and newly found battlefields are collected once a day by a scheduled job and published to this app.</div>
+    </div>
+    <div id="updBody"></div>
+  </div></section>
+
+</main>
+
+<nav id="nav">
+  <button data-view="home" class="on"><span>🏠</span>Nearby</button>
+  <button data-view="map"><span>🗺️</span>Map</button>
+  <button data-view="tour"><span>🎧</span>Tour</button>
+  <button data-view="route"><span>🧭</span>Route</button>
+  <button data-view="guide"><span>📖</span>Guide</button>
+  <button data-view="updates"><span>🔔</span>Updates<i class="badge" id="navBadge" hidden>0</i></button>
+</nav>
+
+<div id="sheet" hidden><div class="sheet-bg" data-act="closeSheet"></div><div class="sheet-body"><button class="close" data-act="closeSheet" aria-label="Close">✕</button><div id="sheetContent"></div></div></div>
+<div id="banner" hidden></div>
+<div id="toast"></div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script>
+"use strict";
+(function () {
+
+/* ================================================================ helpers */
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+var store = {
+  get: function (k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
+  set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+  has: function (k) { try { return localStorage.getItem(k) !== null; } catch (e) { return false; } }
+};
+function norm(s) {
+  return String(s || "").normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/&/g, " and ").replace(/[^a-z0-9]+/g, " ").trim();
+}
+function haversineKm(a, b, c, d) {
+  var R = 6371, r = Math.PI / 180, dl = (c - a) * r, dn = (d - b) * r;
+  var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(a * r) * Math.cos(c * r) * Math.sin(dn / 2) * Math.sin(dn / 2);
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+function fmtKm(k) { return k < 10 ? k.toFixed(1) + " km" : Math.round(k).toLocaleString("en-ZA") + " km"; }
+function fmtDate(iso) { if (!iso) return ""; var d = new Date(iso); return isNaN(d) ? "" : d.toLocaleDateString("en-ZA", { day: "numeric", month: "short", year: "numeric" }); }
+function ago(ts) {
+  var s = Math.max(0, (Date.now() - ts) / 1000);
+  if (s < 60) return "just now"; if (s < 3600) return Math.round(s / 60) + " min ago";
+  if (s < 86400) return Math.round(s / 3600) + " h ago"; return Math.round(s / 86400) + " days ago";
+}
+function num(el, def) { var v = parseFloat($(el).value); return isNaN(v) ? def : v; }
+var toastT;
+function toast(msg, actionLabel, action) {
+  var t = $("#toast"); t.innerHTML = esc(msg) + (actionLabel ? '<button id="toastAct">' + esc(actionLabel) + "</button>" : "");
+  t.className = "on"; clearTimeout(toastT);
+  if (actionLabel) $("#toastAct").onclick = function () { t.className = ""; action(); };
+  toastT = setTimeout(function () { t.className = ""; }, actionLabel ? 12000 : 3500);
+}
+function fetchJson(url, ms, opts) {
+  var c = new AbortController(), t = setTimeout(function () { c.abort(); }, ms || 10000);
+  var o = Object.assign({ signal: c.signal }, opts || {});
+  return fetch(url, o).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; }).then(function (j) { clearTimeout(t); return j; });
+}
+
+/* ================================================================ constants */
+var WAR = {
+  CAPE: { label: "Cape Colony Wars", color: "#b07d00" }, ZULU: { label: "Anglo-Zulu War", color: "#2f5d34" },
+  BOER: { label: "Anglo-Boer War", color: "#8e2a1d" }, BOER1: { label: "First Boer War", color: "#b5651d" },
+  BASOTHO: { label: "Basotho Wars", color: "#0f7b7b" }, FRONTIER: { label: "Frontier Wars", color: "#1f5f8b" },
+  VOORTREK: { label: "Voortrekker conflicts", color: "#6b3fa0" }, OTHER: { label: "Other", color: "#5b5b5b" }
+};
+var WAR_ORDER = ["CAPE", "ZULU", "BOER", "BOER1", "BASOTHO", "FRONTIER", "VOORTREK", "OTHER"];
+function warInfo(k) { return WAR[k] || WAR.OTHER; }
+
+/* ================================================================ state */
+var S = {
+  base: [], disc: [], online: [], updates: null,
+  pos: null, radius: "all", war: "ALL", q: "", shown: 30,
+  saved: new Set(store.get("bh_saved", [])), hidden: new Set(store.get("bh_hidden", [])),
+  vidsByBattle: new Map(), newIds: new Set(), view: "home", map: null, mapLayer: null, meDot: null
+};
+var byIdMap = new Map();
+function rebuildIndex() {
+  byIdMap = new Map();
+  allItems().forEach(function (b) { byIdMap.set(b.id, b); });
+}
+function allItems() {
+  return S.base.concat(S.disc.filter(function (d) { return !S.hidden.has(d.id); }), S.online);
+}
+function byId(id) { return byIdMap.get(id); }
+function setBase(arr) {
+  S.base = arr.map(function (b) { return Object.assign({}, b, { id: "b:" + b.name, source: "local" }); });
+  rebuildIndex();
+}
+
+/* ================================================================ duplicate test (same rules as scripts/update.mjs) */
+var PREFIX = /^(the )?((first|second|third|fourth|1st|2nd|3rd|4th) )?(battle|siege|action|skirmish|affair|massacre|defence|defense|relief|fall|capture|storming|raid|campaign) (of|at|for) /;
+var GENERIC = { "concentration camp": 1, "camp": 1, "fort": 1, "war": 1, "campaign": 1 };
+function coreKeys(b) {
+  if (b._k) return b._k;
+  var keys = [];
+  [b.name, b.wikiTitle].forEach(function (raw) {
+    if (!raw) return;
+    String(raw).replace(/\(.*?\)/g, " ").split(/\s*[\/–—]\s*|\s+-\s+/).forEach(function (part) {
+      var n = norm(part).replace(PREFIX, "").replace(/\b(1[0-9]{3})\b/g, "").replace(/\s+/g, " ").trim();
+      if (n.length >= 5 && !GENERIC[n] && keys.indexOf(n) < 0) keys.push(n);
+    });
+  });
+  Object.defineProperty(b, "_k", { value: keys, enumerable: false, configurable: true });
+  return keys;
+}
+function bigWord(a, b) { var wa = a.split(" ").filter(function (w) { return w.length >= 5; }); return b.split(" ").some(function (w) { return wa.indexOf(w) >= 0; }); }
+function isDup(c, o) {
+  var d = haversineKm(c.lat, c.lon, o.lat, o.lon);
+  if (d < 0.5) return true;
+  var ck = coreKeys(c), ok = coreKeys(o);
+  var nameMatch = ck.some(function (a) { return ok.some(function (b) { return a === b || (a.length >= 6 && b.length >= 6 && (a.indexOf(b) >= 0 || b.indexOf(a) >= 0)); }); });
+  if (nameMatch && d < 30) return true;
+  if (d < 5 && ck.some(function (a) { return ok.some(function (b) { return bigWord(a, b); }); })) return true;
+  return false;
+}
+function guessWar(y, lat, lon) {
+  if (y >= 1899 && y <= 1902) return "BOER"; if (y >= 1880 && y <= 1881) return "BOER1"; if (y === 1879) return "ZULU";
+  if (y >= 1779 && y <= 1879 && lon >= 24.5 && lon <= 30 && lat <= -31 && lat >= -34.5) return "FRONTIER";
+  return "OTHER";
+}
+
+/* ================================================================ speech */
+var TTS = { id: null, q: [], token: 0, voice: null };
+function pickVoice() {
+  try {
+    var vs = speechSynthesis.getVoices(); if (!vs.length) return;
+    TTS.voice = vs.find(function (v) { return /^en[-_]ZA/i.test(v.lang); }) || vs.find(function (v) { return /^en[-_]GB/i.test(v.lang); }) ||
+      vs.find(function (v) { return /^en/i.test(v.lang); }) || null;
+  } catch (e) {}
+}
+if ("speechSynthesis" in window) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function chunkText(t) {
+  var parts = String(t).replace(/\s+/g, " ").match(/[^.!?]+[.!?]*\s*/g) || [String(t)], out = [], cur = "";
+  parts.forEach(function (s) {
+    if ((cur + s).length > 200) {
+      if (cur) out.push(cur.trim()); cur = "";
+      if (s.length > 200) { for (var i = 0; i < s.length; i += 200) out.push(s.slice(i, i + 200)); return; }
+    }
+    cur += s;
+  });
+  if (cur.trim()) out.push(cur.trim());
+  return out;
+}
+/* Human voice: pre-recorded Microsoft neural clips (audio/manifest.json, made by scripts/maak_stem.py). Phone voice is the backup. */
+var VOICE = { man: null, audio: null, url: null, unlocked: false };
+var SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+function loadVoiceManifest() {
+  fetch("audio/manifest.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (m) {
+    VOICE.man = (m && m.clips && Object.keys(m.clips).length) ? m : null; paintVoiceNote();
+  }).catch(function () { VOICE.man = null; paintVoiceNote(); });
+}
+function clipFile(name) { return VOICE.man && VOICE.man.clips[name] || null; }
+function unlockAudio() {
+  if (VOICE.unlocked) return; VOICE.unlocked = true;
+  try { VOICE.audio = VOICE.audio || new Audio(); VOICE.audio.src = SILENT_WAV; var p = VOICE.audio.play(); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+}
+function stopClip() {
+  try { if (VOICE.audio) { VOICE.audio.onended = null; VOICE.audio.onerror = null; VOICE.audio.pause(); } } catch (e) {}
+}
+function playClip(file, id, fallbackText) {
+  stopSpeak(); TTS.id = id || "x"; var tok = TTS.token; paintReadButtons();
+  function failover() { if (tok !== TTS.token) return; if (fallbackText) speak(fallbackText, id); else { TTS.id = null; paintReadButtons(); } }
+  var a = VOICE.audio || (VOICE.audio = new Audio());
+  fetch("audio/" + file).then(function (r) { if (!r.ok) throw new Error("clip"); return r.blob(); }).then(function (bl) {
+    if (tok !== TTS.token) return;
+    if (VOICE.url) { try { URL.revokeObjectURL(VOICE.url); } catch (e) {} }
+    VOICE.url = URL.createObjectURL(bl);
+    a.onended = function () { if (tok === TTS.token) { TTS.id = null; paintReadButtons(); } };
+    a.onerror = failover;
+    a.src = VOICE.url;
+    return a.play();
+  }).catch(failover);
+}
+function sayBattle(b, id, fallbackText) {
+  var f = clipFile(b.name);
+  if (f) playClip(f, id, fallbackText); else speak(fallbackText, id);
+}
+function paintVoiceNote() {
+  var n = $("#voiceNote"); if (!n) return;
+  var btn = $("#voiceOffline"); if (btn) btn.hidden = !VOICE.man;
+  n.textContent = VOICE.man
+    ? "Voice: " + (VOICE.man.label || VOICE.man.voice) + " (human recordings for " + Object.keys(VOICE.man.clips).length + " battlefields). Anything without a recording uses your phone's voice."
+    : "Voice: your phone's built-in voice. Human recordings have not been added yet.";
+}
+function voiceOffline() {
+  if (!VOICE.man) return;
+  var files = Object.keys(VOICE.man.clips).map(function (k) { return VOICE.man.clips[k]; }), i = 0, bad = 0, n = $("#voiceNote"), btn = $("#voiceOffline");
+  if (btn) btn.disabled = true;
+  function next() {
+    if (i >= files.length) { n.textContent = bad ? "Saved " + (files.length - bad) + " of " + files.length + ". Connect and tap again to finish." : "All " + files.length + " recordings saved. The voice now works without a signal."; if (btn) btn.disabled = false; return; }
+    n.textContent = "Saving voice for offline use… " + (i + 1) + " of " + files.length;
+    fetch("audio/" + files[i++]).then(function (r) { if (!r.ok) bad++; return r.arrayBuffer(); }).catch(function () { bad++; }).then(next);
+  }
+  next();
+}
+function stopSpeak() { TTS.token++; TTS.q = []; TTS.id = null; stopClip(); try { speechSynthesis.cancel(); } catch (e) {} paintReadButtons(); }
+function speak(text, id) {
+  if (!("speechSynthesis" in window)) { toast("This browser cannot read aloud."); return; }
+  stopSpeak(); TTS.id = id || "x"; TTS.q = chunkText(text); paintReadButtons(); nextChunk(TTS.token);
+}
+function nextChunk(tok) {
+  if (tok !== TTS.token) return;
+  if (!TTS.q.length) { TTS.id = null; paintReadButtons(); return; }
+  var u = new SpeechSynthesisUtterance(TTS.q.shift());
+  if (TTS.voice) { u.voice = TTS.voice; u.lang = TTS.voice.lang; } else u.lang = "en-GB";
+  u.onend = function () { nextChunk(tok); };
+  u.onerror = function () { nextChunk(tok); };
+  speechSynthesis.speak(u);
+}
+function paintReadButtons() {
+  $$('[data-act="read"]').forEach(function (b) { b.textContent = (TTS.id && b.dataset.id === TTS.id) ? "⏹ Stop" : "🔊 Read"; });
+}
+
+/* ================================================================ Wikipedia */
+var wikiCache = new Map();
+function wikiOnce(title) {
+  var u = "https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&redirects=1&prop=extracts|pageimages|info&inprop=url&explaintext=1&piprop=thumbnail&pithumbsize=900&titles=" + encodeURIComponent(title);
+  return fetchJson(u, 10000).then(function (j) {
+    var pages = j && j.query && j.query.pages; if (!pages) return null;
+    var p = pages[Object.keys(pages)[0]]; if (!p || p.missing !== undefined) return null;
+    var text = p.extract || "", img = p.thumbnail && p.thumbnail.source ? p.thumbnail.source.replace(/^http:/, "https:") : "";
+    if (!text && !img) return null;
+    return { text: text, img: img, url: p.fullurl || ("https://en.wikipedia.org/wiki/" + encodeURIComponent(String(p.title).replace(/ /g, "_"))), title: p.title };
+  });
+}
+function wikiSearch(q) {
+  return fetchJson("https://en.wikipedia.org/w/api.php?format=json&origin=*&action=query&list=search&srlimit=3&srsearch=" + encodeURIComponent(q + " South Africa"), 9000)
+    .then(function (j) { return ((j && j.query && j.query.search) || []).map(function (x) { return x.title; }); });
+}
+function titleVariants(t) {
+  var v = [t], s = t.replace(/\s*\(.*?\)\s*/g, "").trim();
+  if (s && s !== t) v.push(s);
+  var np = t.replace(/'/g, "").trim(); if (np !== t) v.push(np);
+  if (!/^battle of /i.test(t)) v.push("Battle of " + t);
+  var place = t.replace(/^(battle|siege) of /i, "").trim(); if (place !== t) v.push(place);
+  return v.filter(function (x, i) { return x && v.indexOf(x) === i; });
+}
+function loadWiki(b) {
+  var key = b.wikiTitle || b.name;
+  if (wikiCache.has(key)) return Promise.resolve(wikiCache.get(key));
+  var vars = titleVariants(key), i = 0, best = null;
+  function next() {
+    if (i >= vars.length) return Promise.resolve(best);
+    return wikiOnce(vars[i++]).then(function (r) {
+      if (r && r.text && r.text.length > 80) return r;
+      if (r && !best) best = r;
+      return next();
+    });
+  }
+  return next().then(function (r) {
+    if (r && r.text && r.text.length > 80) return r;
+    return wikiSearch(key).then(function (ts) {
+      var k = 0;
+      function tryS() { if (k >= ts.length) return Promise.resolve(best); return wikiOnce(ts[k++]).then(function (x) { return (x && x.text && x.text.length > 80) ? x : tryS(); }); }
+      return tryS();
+    });
+  }).then(function (r) { if (r) wikiCache.set(key, r); return r; });
+}
+function renderWiki(b, r) {
+  if (!r) {
+    return '<div class="status err">Could not load Wikipedia right now (offline?).</div>' +
+      '<a class="btn sm" target="_blank" rel="noopener" href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(b.name + " South Africa") + '">Search Wikipedia ↗</a>';
+  }
+  var html = r.img ? '<img alt="' + esc(b.name) + '" loading="lazy" src="' + esc(r.img) + '">' : "";
+  var body = String(r.text || "").split(/\n+/).map(function (line) {
+    var h = line.match(/^=+\s*(.*?)\s*=+$/);
+    if (h) return h[1] ? "<h4>" + esc(h[1]) + "</h4>" : "";
+    return line.trim() ? "<p>" + esc(line) + "</p>" : "";
+  }).join("");
+  html += '<div class="wikitext collapsed">' + (body || "<p>No article text available.</p>") + "</div>" +
+    '<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="expand">Read more ▼</button>' +
+    '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(r.url) + '">Open on Wikipedia ↗</a></div>';
+  return html;
+}
+
+/* ================================================================ cards */
+function videosFor(b) { return S.vidsByBattle.get(b.name) || []; }
+function ytFor(b) {
+  var v = videosFor(b)[0];
+  return v ? "https://www.youtube.com/watch?v=" + v.id : "https://www.youtube.com/results?search_query=" + encodeURIComponent(b.name + " South Africa battle history");
+}
+function cardHTML(b, opt) {
+  opt = opt || {};
+  var w = warInfo(b.war), vids = videosFor(b), isNew = b.status === "unverified";
+  var saved = S.saved.has(b.id);
+  var meta = '<span class="tag war">' + esc(w.label) + "</span>" +
+    (b.year ? "<span>" + esc(b.year) + "</span>" : "") +
+    (typeof b.distKm === "number" ? "<span>📍 " + fmtKm(b.distKm) + "</span>" : "") +
+    (isNew ? '<span class="tag new">NEW · unverified' + (b.source === "osm" ? " · OSM" : "") + "</span>" : "") +
+    (vids.length ? '<span class="tag vid">▶ ' + vids.length + " video" + (vids.length > 1 ? "s" : "") + "</span>" : "");
+  var vlist = vids.slice(0, 3).map(function (v) {
+    return '<a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + esc(v.id) + '">▶ ' + esc(v.title) + "</a>";
+  }).join("");
+  return '<article class="card' + (isNew ? " new" : "") + '" style="--wc:' + w.color + '" data-id="' + esc(b.id) + '">' +
+    '<div class="card-top"><h3>' + esc(b.name) + '</h3><button class="star" data-act="star" data-id="' + esc(b.id) + '" aria-label="Save">' + (saved ? "★" : "☆") + "</button></div>" +
+    '<div class="meta">' + meta + "</div>" +
+    (b.description ? '<p class="desc">' + esc(b.description) + "</p>" : '<p class="desc note">Tap “More info” to load the Wikipedia article.</p>') +
+    '<div class="actions">' +
+    '<button class="btn sm" data-act="info" data-id="' + esc(b.id) + '">' + (opt.open ? "▲ Hide" : "ℹ️ More info") + "</button>" +
+    '<button class="btn sm" data-act="map" data-id="' + esc(b.id) + '">📍 Show on Map</button>' +
+    '<a class="btn sm yt" target="_blank" rel="noopener" href="' + esc(ytFor(b)) + '">▶ Watch on YouTube</a>' +
+    '<button class="btn sm" data-act="read" data-id="' + esc(b.id) + '">🔊 Read</button>' +
+    (b.id.charAt(0) === "d" ? '<button class="btn sm" data-act="hide" data-id="' + esc(b.id) + '">Hide</button>' : "") +
+    "</div>" + (vlist ? '<div class="vids">' + vlist + "</div>" : "") +
+    '<div class="more"' + (opt.open ? "" : " hidden") + "></div></article>";
+}
+function toggleInfo(id, el) {
+  var card = el.closest(".card"), box = $(".more", card), b = byId(id);
+  if (!b) return;
+  if (!box.hidden) { box.hidden = true; el.textContent = "ℹ️ More info"; return; }
+  box.hidden = false; el.textContent = "▲ Hide";
+  if (box.dataset.loaded) return;
+  box.innerHTML = '<div class="status">Loading from Wikipedia…</div>';
+  loadWiki(b).then(function (r) { box.dataset.loaded = "1"; box.innerHTML = renderWiki(b, r); });
+}
+function readItem(id) {
+  if (TTS.id === id) { stopSpeak(); return; }
+  var b = byId(id); if (!b) return;
+  var key = b.wikiTitle || b.name, r = wikiCache.get(key), txt = b.name + ". " + (b.description || "");
+  if (clipFile(b.name)) { sayBattle(b, id, txt); return; }
+  if (r && r.text) {
+    var intro = r.text.split(/\n+/).filter(function (l) { return l.trim() && !/^=+/.test(l); }).join(" ");
+    txt = b.name + ". " + intro.slice(0, 1500);
+  }
+  speak(txt, id);
+}
+
+/* ================================================================ filtering + home */
+function filtered(ignoreRadius) {
+  var arr = allItems();
+  if (S.pos) arr = arr.map(function (b) { return Object.assign({}, b, { distKm: haversineKm(S.pos.lat, S.pos.lon, b.lat, b.lon) }); });
+  if (!ignoreRadius && S.pos && S.radius !== "all") arr = arr.filter(function (b) { return b.distKm <= S.radius; });
+  if (S.war === "SAVED") arr = arr.filter(function (b) { return S.saved.has(b.id); });
+  else if (S.war === "NEW") arr = arr.filter(function (b) { return b.status === "unverified"; });
+  else if (S.war !== "ALL") arr = arr.filter(function (b) { return b.war === S.war; });
+  if (S.q) { var q = norm(S.q); arr = arr.filter(function (b) { return norm(b.name + " " + (b.description || "")).indexOf(q) >= 0; }); }
+  arr.sort(S.pos ? function (a, b) { return a.distKm - b.distKm; } : function (a, b) { return (a.year || 9999) - (b.year || 9999) || a.name.localeCompare(b.name); });
+  return arr;
+}
+function renderChips() {
+  var newCount = allItems().filter(function (b) { return b.status === "unverified"; }).length;
+  var defs = [["ALL", "All battles"], ["SAVED", "⭐ Saved"]];
+  if (newCount) defs.push(["NEW", "🆕 New finds (" + newCount + ")"]);
+  WAR_ORDER.forEach(function (k) { defs.push([k, WAR[k].label]); });
+  $("#chips").innerHTML = defs.map(function (d) { return '<button class="chip' + (S.war === d[0] ? " on" : "") + '" data-war="' + d[0] + '">' + esc(d[1]) + "</button>"; }).join("");
+  var sel = $("#mapWar"), keep = S.war;
+  sel.innerHTML = defs.map(function (d) { return '<option value="' + d[0] + '"' + (keep === d[0] ? " selected" : "") + ">" + esc(d[1]) + "</option>"; }).join("");
+}
+function renderHome() {
+  renderChips();
+  var arr = filtered(), shown = arr.slice(0, S.shown);
+  $("#homeCount").textContent = arr.length + " battlefield" + (arr.length === 1 ? "" : "s") +
+    (S.pos ? " · nearest first" : " · oldest first") + (S.radius !== "all" && S.pos ? " · within " + S.radius + " km" : "");
+  var open = {}; $$("#list .card").forEach(function (c) { if (!$(".more", c).hidden) open[c.dataset.id] = 1; });
+  $("#list").innerHTML = shown.length ? shown.map(function (b) { return cardHTML(b); }).join("") :
+    '<div class="panel note">Nothing matches. Try a bigger radius, another filter, or tap “Search online near me” below.</div>';
+  $("#moreBtn").hidden = arr.length <= S.shown;
+  paintReadButtons();
+}
+
+/* ================================================================ GPS helpers */
+function secureCheck() {
+  if (!window.isSecureContext) { return "GPS only works on a secure https:// address. Open the https link of this app."; }
+  if (!navigator.geolocation) return "This browser has no GPS support.";
+  return "";
+}
+function geoErr(e) {
+  if (e && e.code === 1) return "Location permission denied. Allow location for this site in your browser settings.";
+  if (e && e.code === 2) return "Location unavailable. Turn on GPS or move outdoors.";
+  if (e && e.code === 3) return "GPS timed out. Try again.";
+  return (e && e.message) || "Location error.";
+}
+function setPos(p) {
+  S.pos = { lat: p.coords.latitude, lon: p.coords.longitude, acc: p.coords.accuracy, ts: p.timestamp || Date.now() };
+}
+function getPos() {
+  return new Promise(function (res, rej) {
+    var m = secureCheck(); if (m) return rej(new Error(m));
+    navigator.geolocation.getCurrentPosition(res, rej, { enableHighAccuracy: true, timeout: 20000, maximumAge: 10000 });
+  });
+}
+function locate() {
+  var st = $("#locStatus"); st.className = "status"; st.textContent = "Getting GPS location…";
+  return getPos().then(function (p) {
+    setPos(p); st.textContent = "Location OK ✅ (±" + Math.round(p.coords.accuracy) + " m)";
+    renderHome(); if (S.view === "map") drawMap(); return true;
+  }).catch(function (e) { st.className = "status err"; st.textContent = geoErr(e); return false; });
+}
+
+/* ================================================================ online search (Wikidata + OSM) */
+var INSTANCE = "{ ?item wdt:P31/wdt:P279* wd:Q178561 . } UNION { ?item wdt:P31/wdt:P279* wd:Q105150 . } UNION { ?item wdt:P31/wdt:P279* wd:Q188055 . } UNION { ?item wdt:P31/wdt:P279* wd:Q645883 . }";
+function wdAround(lat, lon, rKm) {
+  var q = "SELECT ?item ?itemLabel ?coord ?date ?article WHERE { SERVICE wikibase:around { ?item wdt:P625 ?coord . bd:serviceParam wikibase:center \"Point(" + lon + " " + lat + ")\"^^geo:wktLiteral . bd:serviceParam wikibase:radius \"" + rKm + "\" . } " +
+    INSTANCE + " OPTIONAL { ?item wdt:P585 ?date . } OPTIONAL { ?article schema:about ?item ; schema:isPartOf <https://en.wikipedia.org/> . } SERVICE wikibase:label { bd:serviceParam wikibase:language \"en\". } } LIMIT 300";
+  return fetchJson("https://query.wikidata.org/sparql?format=json&query=" + encodeURIComponent(q), 25000, { headers: { Accept: "application/sparql-results+json" } })
+    .then(function (j) {
+      var seen = {}, out = [];
+      ((j && j.results && j.results.bindings) || []).forEach(function (r) {
+        var qid = (r.item.value || "").split("/").pop(), label = r.itemLabel && r.itemLabel.value, m = (r.coord && r.coord.value || "").match(/Point\(([-\d.]+)\s+([-\d.]+)\)/);
+        if (!qid || seen[qid] || !m || /^Q\d+$/.test(label || "")) return; seen[qid] = 1;
+        var y = parseInt(((r.date && r.date.value) || "").slice(0, 4), 10) || null, lo = +m[1], la = +m[2];
+        var title = r.article ? decodeURIComponent(r.article.value.split("/wiki/").pop()).replace(/_/g, " ") : "";
+        out.push({ id: "o:" + qid, name: label, lat: la, lon: lo, year: y, war: guessWar(y, la, lo), description: "", wikiTitle: title || label, itemUrl: r.article ? r.article.value : "https://www.wikidata.org/wiki/" + qid, source: "wikidata", status: "unverified" });
+      });
+      return out;
+    });
+}
+function osmAround(lat, lon, rKm) {
+  var rm = Math.min(rKm, 250) * 1000, a = "(around:" + rm + "," + lat + "," + lon + ")";
+  var q = "[out:json][timeout:25];(node[\"historic\"=\"battlefield\"]" + a + ";way[\"historic\"=\"battlefield\"]" + a + ";relation[\"historic\"=\"battlefield\"]" + a +
+    ";node[\"historic\"=\"memorial\"][\"name\"]" + a + ";way[\"historic\"=\"memorial\"][\"name\"]" + a + ";node[\"historic\"=\"fort\"][\"name\"]" + a + ";way[\"historic\"=\"fort\"][\"name\"]" + a + ";);out center tags;";
+  function post(url) { return fetchJson(url, 28000, { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: "data=" + encodeURIComponent(q) }); }
+  var kw = ["battle", "slag", "geveg", "war", "oorlog", "siege", "beleg", "fort", "camp", "kamp", "memorial", "monument", "kop", "drift", "spruit", "laagte", "nek"];
+  return post("https://overpass-api.de/api/interpreter").then(function (j) { return j || post("https://overpass.kumi.systems/api/interpreter"); }).then(function (j) {
+    var out = [];
+    ((j && j.elements) || []).forEach(function (el) {
+      var la = el.lat != null ? el.lat : el.center && el.center.lat, lo = el.lon != null ? el.lon : el.center && el.center.lon, t = el.tags || {};
+      var name = t.name || t["name:en"] || t["name:af"]; if (!la || !lo || !name) return;
+      var low = (name + " " + (t.description || "")).toLowerCase();
+      if (t.historic !== "battlefield" && !kw.some(function (k) { return low.indexOf(k) >= 0; })) return;
+      out.push({ id: "o:osm:" + el.type + ":" + el.id, name: name, lat: la, lon: lo, year: null, war: "OTHER", description: t.description || t.note || t.inscription || "", wikiTitle: name, itemUrl: "https://www.openstreetmap.org/" + el.type + "/" + el.id, source: "osm", status: "unverified" });
+    });
+    return out;
+  });
+}
+function searchOnline() {
+  var st = $("#onlineStatus");
+  if (!S.pos) { st.className = "status err"; st.textContent = "Tap “Use my location” first."; return; }
+  st.className = "status"; st.textContent = "Searching Wikidata and OpenStreetMap…";
+  var r = S.radius === "all" ? 100 : Math.min(S.radius, 250);
+  Promise.all([wdAround(S.pos.lat, S.pos.lon, r), osmAround(S.pos.lat, S.pos.lon, r)]).then(function (res) {
+    var known = allItems(), added = [], nW = 0, nO = 0;
+    res[0].concat(res[1]).forEach(function (c) {
+      if (known.some(function (k) { return isDup(c, k); }) || added.some(function (k) { return isDup(c, k); })) return;
+      added.push(c); if (c.source === "osm") nO++; else nW++;
+    });
+    S.online = S.online.concat(added); rebuildIndex(); renderHome();
+    st.textContent = added.length ? "Found " + added.length + " place(s) not in our list (" + nW + " Wikidata, " + nO + " OpenStreetMap). Use the “🆕 New finds” filter." :
+      (res[0].length + res[1].length ? "Everything nearby is already in our list ✅" : "Nothing came back — the online services may be busy. Try again in a minute.");
+  }).catch(function () { st.className = "status err"; st.textContent = "Search failed. Check your connection."; });
+}
+
+/* ================================================================ map */
+function tiles() { return L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: "&copy; OpenStreetMap contributors" }); }
+function initMap() {
+  if (S.map) return;
+  S.map = L.map("map", { zoomControl: true }).setView([-29, 25], 5); tiles().addTo(S.map);
+  S.mapLayer = L.layerGroup().addTo(S.map);
+}
+function markerFor(b) {
+  var w = warInfo(b.war), isNew = b.status === "unverified", saved = S.saved.has(b.id);
+  var m = L.circleMarker([b.lat, b.lon], { radius: 9, color: saved ? "#ffd23f" : (isNew ? "#e49b1b" : "#fff"), weight: saved ? 4 : 2, fillColor: w.color, fillOpacity: .92, dashArray: isNew ? "3 3" : null });
+  m.bindPopup('<b>' + esc(b.name) + "</b><br>" + esc(w.label) + (b.year ? " · " + esc(b.year) : "") + (isNew ? "<br><i>unverified</i>" : "") +
+    '<br><button class="btn sm" data-act="detail" data-id="' + esc(b.id) + '">Details</button> <a class="btn sm yt" target="_blank" rel="noopener" href="' + esc(ytFor(b)) + '">▶</a>');
+  m._bid = b.id; return m;
+}
+function drawMap(focusId) {
+  initMap(); S.mapLayer.clearLayers();
+  var arr = filtered(true), focus = null, pts = [];
+  arr.forEach(function (b) { var m = markerFor(b); m.addTo(S.mapLayer); pts.push([b.lat, b.lon]); if (b.id === focusId) focus = m; });
+  $("#mapCount").textContent = arr.length + " pins";
+  if (S.meDot) { S.map.removeLayer(S.meDot); S.meDot = null; }
+  if (S.pos) S.meDot = L.circleMarker([S.pos.lat, S.pos.lon], { radius: 8, color: "#fff", weight: 3, fillColor: "#1a73e8", fillOpacity: 1 }).addTo(S.map).bindTooltip("You are here");
+  if (focus) { S.map.setView(focus.getLatLng(), 12); focus.openPopup(); }
+  else if (pts.length && !S._fitted) { S.map.fitBounds(pts, { padding: [30, 30] }); S._fitted = true; }
+}
+
+/* ================================================================ detail sheet */
+function openSheet(id) {
+  var b = byId(id); if (!b) return;
+  if (S.pos) b = Object.assign({}, b, { distKm: haversineKm(S.pos.lat, S.pos.lon, b.lat, b.lon) });
+  $("#sheetContent").innerHTML = cardHTML(b, { open: true });
+  $("#sheet").hidden = false;
+  var box = $("#sheetContent .more"); box.innerHTML = '<div class="status">Loading from Wikipedia…</div>';
+  loadWiki(b).then(function (r) { box.dataset.loaded = "1"; box.innerHTML = renderWiki(b, r); });
+}
+function closeSheet() { $("#sheet").hidden = true; }
+
+/* ================================================================ tour mode */
+var T = { on: false, watch: null, wake: null, prev: null, speed: null, announced: store.get("bh_tour_ann", {}), log: store.get("bh_tour_log", []) };
+function tourCfg() { return { radius: num("#tRadius", 2), repeat: num("#tRepeat", 30), moveOnly: $("#tMove").checked, minSpeed: num("#tSpeed", 2), awake: $("#tAwake").checked, voice: $("#tVoice").checked }; }
+function tourStatus(msg) { $("#tourStatus").textContent = msg; }
+function wake(on) {
+  try {
+    if (on && "wakeLock" in navigator) navigator.wakeLock.request("screen").then(function (w) { T.wake = w; }).catch(function () {});
+    else if (!on && T.wake) { T.wake.release(); T.wake = null; }
+  } catch (e) {}
+}
+function tourToggle() {
+  if (T.on) { tourStop(); return; }
+  var m = secureCheck(); if (m) { tourStatus(m); $("#tourStatus").className = "status err"; return; }
+  $("#tourStatus").className = "status";
+  var cfg = tourCfg();
+  unlockAudio();
+  if (cfg.voice) {
+    var tf = VOICE.man && VOICE.man.system && VOICE.man.system.tour_started;
+    if (tf) playClip(tf, "tourmsg", "Tour mode started.");
+    else if ("speechSynthesis" in window) { try { var u = new SpeechSynthesisUtterance("Tour mode started."); if (TTS.voice) u.voice = TTS.voice; speechSynthesis.speak(u); } catch (e) {} }
+  }
+  T.on = true; T.prev = null;
+  T.watch = navigator.geolocation.watchPosition(onTourPos, function (e) { tourStatus("GPS: " + geoErr(e)); $("#tourStatus").className = "status err"; }, { enableHighAccuracy: true, maximumAge: 3000, timeout: 30000 });
+  if (cfg.awake) wake(true);
+  $("#tourToggle").textContent = "⏹ Stop Tour Mode"; $("#tourToggle").className = "btn danger";
+  tourStatus("Tour Mode ON — waiting for GPS…");
+}
+function tourStop() {
+  T.on = false; if (T.watch != null) navigator.geolocation.clearWatch(T.watch); T.watch = null; wake(false);
+  $("#tourToggle").textContent = "▶ Start Tour Mode"; $("#tourToggle").className = "btn primary"; tourStatus("Tour Mode is off.");
+}
+function onTourPos(p) {
+  var cur = { lat: p.coords.latitude, lon: p.coords.longitude, ts: p.timestamp || Date.now(), acc: p.coords.accuracy || 0 }, spd = null;
+  if (p.coords.speed != null && !isNaN(p.coords.speed)) spd = p.coords.speed * 3.6;
+  else if (T.prev) {
+    var dt = (cur.ts - T.prev.ts) / 1000, dm = haversineKm(T.prev.lat, T.prev.lon, cur.lat, cur.lon) * 1000;
+    if (dt > 1) spd = dm < Math.max(T.prev.acc, cur.acc, 10) ? 0 : dm / dt * 3.6;
+  }
+  T.prev = cur; setPos(p);
+  var cfg = tourCfg();
+  var near = allItems().map(function (b) { return { b: b, d: haversineKm(cur.lat, cur.lon, b.lat, b.lon) }; }).filter(function (x) { return x.d <= cfg.radius; }).sort(function (a, b) { return a.d - b.d; });
+  var nearest = allItems().reduce(function (m, b) { var d = haversineKm(cur.lat, cur.lon, b.lat, b.lon); return !m || d < m.d ? { b: b, d: d } : m; }, null);
+  tourStatus("GPS OK (±" + Math.round(cur.acc) + " m)" + (spd != null ? " · " + spd.toFixed(0) + " km/h" : "") + (nearest ? " · nearest: " + nearest.b.name + " " + fmtKm(nearest.d) : ""));
+  if (cfg.moveOnly && !(spd != null && spd >= cfg.minSpeed)) return;
+  for (var i = 0; i < near.length; i++) {
+    var x = near[i], last = T.announced[x.b.id];
+    if (!last || Date.now() - last > cfg.repeat * 60000) { announce(x.b, x.d, cfg); break; }
+  }
+}
+function announce(b, d, cfg) {
+  T.announced[b.id] = Date.now(); store.set("bh_tour_ann", T.announced);
+  T.log.unshift({ id: b.id, name: b.name, ts: Date.now() }); T.log = T.log.slice(0, 40); store.set("bh_tour_log", T.log); renderTourLog();
+  var bn = $("#banner"); bn.hidden = false;
+  bn.innerHTML = "<b>🔔 " + esc(b.name) + "</b><div class='note'>" + fmtKm(d) + " away" + (b.year ? " · " + esc(b.year) : "") + "</div><p class='desc'>" + esc(b.description || "") + "</p>" +
+    '<div class="actions"><button class="btn sm" data-act="detail" data-id="' + esc(b.id) + '">Tell me more</button><button class="btn sm" data-act="map" data-id="' + esc(b.id) + '">📍 Map</button><button class="btn sm dark" data-act="closeBanner">Dismiss</button></div>';
+  try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+  if (cfg.voice) sayBattle(b, "tour", b.name + ". " + fmtKm(d).replace("km", "kilometres") + " away. " + (b.description || ""));
+}
+function renderTourLog() {
+  $("#tourLog").innerHTML = T.log.length ? T.log.map(function (l) { return '<div class="chg">' + esc(l.name) + " <small>" + new Date(l.ts).toLocaleTimeString("en-ZA", { hour: "2-digit", minute: "2-digit" }) + "</small></div>"; }).join("") : "Nothing yet.";
+}
+document.addEventListener("visibilitychange", function () {
+  if (document.visibilityState === "visible" && T.on) { if (tourCfg().awake) wake(true); tourStatus("Tour Mode ON — resumed."); }
+  if (document.visibilityState === "visible") maybeAutoCheck();
+});
+
+/* ================================================================ route mode */
+var R = { map: null, start: null, dest: null, mk: {}, line: null, stops: null };
+function initRoute() {
+  if (R.map) return;
+  R.map = L.map("routeMap").setView([-29, 25], 5); tiles().addTo(R.map); R.stops = L.layerGroup().addTo(R.map);
+  R.map.on("click", function (e) { setRoutePt($('input[name="rpick"]:checked').value, e.latlng.lat, e.latlng.lng); });
+  var sel = $("#rDest");
+  S.base.concat(S.disc).slice().sort(function (a, b) { return a.name.localeCompare(b.name); }).forEach(function (b) {
+    var o = document.createElement("option"); o.value = b.id; o.textContent = b.name; sel.appendChild(o);
+  });
+  sel.onchange = function () { var b = byId(sel.value); if (b) { setRoutePt("dest", b.lat, b.lon); R.map.setView([b.lat, b.lon], 9); } };
+}
+function setRoutePt(which, lat, lon) {
+  R[which] = { lat: lat, lon: lon };
+  if (R.mk[which]) R.map.removeLayer(R.mk[which]);
+  R.mk[which] = L.circleMarker([lat, lon], { radius: 10, color: "#fff", weight: 3, fillColor: which === "start" ? "#1f8a3a" : "#c4161c", fillOpacity: 1 }).addTo(R.map).bindTooltip(which === "start" ? "Start" : "Destination");
+  if (which === "dest") { var r = $('input[name="rpick"][value="start"]'); if (!R.start && S.pos) setRoutePt("start", S.pos.lat, S.pos.lon); }
+}
+function distToSegKm(p, a, b) {
+  var k = Math.cos(p[0] * Math.PI / 180), px = p[1] * k, py = p[0], ax = a[1] * k, ay = a[0], bx = b[1] * k, by = b[0];
+  var dx = bx - ax, dy = by - ay, t = dx || dy ? ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy) : 0; t = Math.max(0, Math.min(1, t));
+  var cx = ax + t * dx, cy = ay + t * dy; return { d: Math.sqrt((px - cx) * (px - cx) + (py - cy) * (py - cy)) * 111.19, t: t };
+}
+function routeGo() {
+  initRoute();
+  var info = $("#routeInfo");
+  if (!R.start || !R.dest) { info.innerHTML = '<div class="status err">Set both a start and a destination first. Tap “Start = me”, then tap the map for the destination.</div>'; return; }
+  info.innerHTML = '<div class="status">Getting the driving route…</div>';
+  var u = "https://router.project-osrm.org/route/v1/driving/" + R.start.lon + "," + R.start.lat + ";" + R.dest.lon + "," + R.dest.lat + "?overview=full&geometries=geojson";
+  fetchJson(u, 25000).then(function (j) {
+    var coords, dist, dur = null, note = "";
+    if (j && j.code === "Ok" && j.routes && j.routes[0]) {
+      var rt = j.routes[0]; coords = rt.geometry.coordinates.map(function (c) { return [c[1], c[0]]; }); dist = rt.distance / 1000; dur = rt.duration / 60;
+    } else { coords = [[R.start.lat, R.start.lon], [R.dest.lat, R.dest.lon]]; dist = haversineKm(R.start.lat, R.start.lon, R.dest.lat, R.dest.lon); note = "Could not get a driving route (offline or busy) — showing a straight line instead."; }
+    if (R.line) R.map.removeLayer(R.line);
+    R.line = L.polyline(coords, { color: "#1a73e8", weight: 5, opacity: .85 }).addTo(R.map); R.map.fitBounds(R.line.getBounds(), { padding: [30, 30] });
+    var cum = [0]; for (var i = 1; i < coords.length; i++) cum.push(cum[i - 1] + haversineKm(coords[i - 1][0], coords[i - 1][1], coords[i][0], coords[i][1]));
+    var corr = parseFloat($("#rCorr").value) || 15, stops = [];
+    allItems().forEach(function (b) {
+      var best = { d: 1e9, at: 0 };
+      for (var i = 0; i < coords.length - 1; i++) {
+        var q = distToSegKm([b.lat, b.lon], coords[i], coords[i + 1]);
+        if (q.d < best.d) best = { d: q.d, at: cum[i] + q.t * (cum[i + 1] - cum[i]) };
+      }
+      if (best.d <= corr) stops.push({ b: b, off: best.d, at: best.at });
+    });
+    stops.sort(function (a, b) { return a.at - b.at; });
+    R.stops.clearLayers();
+    stops.forEach(function (s) { var m = markerFor(s.b); m.addTo(R.stops); });
+    var nav = "https://www.google.com/maps/dir/?api=1&origin=" + R.start.lat + "," + R.start.lon + "&destination=" + R.dest.lat + "," + R.dest.lon + "&travelmode=driving";
+    info.innerHTML = (note ? '<div class="status err">' + esc(note) + "</div>" : "") +
+      '<div class="row" style="margin-bottom:8px"><b>' + fmtKm(dist) + "</b>" + (dur ? "<span class='note'>≈ " + Math.floor(dur / 60) + " h " + Math.round(dur % 60) + " min driving</span>" : "") +
+      '<a class="btn sm primary" target="_blank" rel="noopener" href="' + nav + '">Start Navigation (Google Maps)</a></div>' +
+      "<div class='note' style='margin-bottom:6px'>" + stops.length + " battlefield" + (stops.length === 1 ? "" : "s") + " within " + corr + " km of the route:</div>" +
+      (stops.map(function (s, i) {
+        return '<div class="stop"><div class="n">' + (i + 1) + '</div><div class="t">' + esc(s.b.name) + "<small>km " + Math.round(s.at) + " · " + s.off.toFixed(1) + " km off route" + (s.b.status === "unverified" ? " · unverified" : "") + "</small></div>" +
+          '<button class="btn sm" data-act="detail" data-id="' + esc(s.b.id) + '">Details</button></div>';
+      }).join("") || '<div class="note">None along this route.</div>');
+  });
+}
+
+/* ================================================================ updates */
+var UPD_INTERVAL = 60 * 60 * 1000;
+function updUrls() {
+  var urls = [], h = location.hostname, p = location.pathname.split("/").filter(Boolean);
+  if (/\.github\.io$/.test(h) && p[0] && !/\.html?$/.test(p[0])) urls.push("https://raw.githubusercontent.com/" + h.split(".")[0] + "/" + p[0] + "/main/data/updates.json");
+  urls.push("data/updates.json"); return urls;
+}
+function applyUpdates(d) {
+  S.updates = d;
+  S.disc = (d.discovered || []).map(function (x) { return Object.assign({}, x, { id: "d:" + x.qid }); });
+  S.vidsByBattle = new Map();
+  (d.videos || []).forEach(function (v) { (v.battles || []).forEach(function (n) { if (!S.vidsByBattle.has(n)) S.vidsByBattle.set(n, []); S.vidsByBattle.get(n).push(v); }); });
+  rebuildIndex();
+  var seen = new Set(store.get("bh_seen", [])), first = !store.has("bh_seen");
+  var ids = (d.videos || []).map(function (v) { return "v:" + v.id; }).concat(S.disc.filter(function (x) { return !S.hidden.has(x.id); }).map(function (x) { return x.id; }));
+  if (first) { store.set("bh_seen", ids); seen = new Set(ids); }
+  S.newIds = new Set(ids.filter(function (i) { return !seen.has(i); }));
+  paintBadges();
+}
+function paintBadges() {
+  var n = S.newIds.size, hb = $("#hdrBadge"), nb = $("#navBadge");
+  hb.hidden = nb.hidden = !n; hb.textContent = nb.textContent = n > 99 ? "99+" : n;
+}
+function markSeen() {
+  var seen = new Set(store.get("bh_seen", [])); S.newIds.forEach(function (i) { seen.add(i); }); store.set("bh_seen", Array.from(seen));
+  S.newIds = new Set(); paintBadges();
+}
+function renderUpdates(highlight) {
+  var d = S.updates, hl = highlight || new Set();
+  if (!d) { $("#updBody").innerHTML = '<div class="panel note">No update data yet.</div>'; return; }
+  var html = "", ch = d.changes || [];
+  if (ch.length) html += '<div class="panel"><h2>What’s new</h2>' + ch.slice(0, 12).map(function (c) {
+    return '<div class="chg">' + (c.type === "video" ? "▶ " : "🆕 ") + esc(c.text) + " <small>" + esc(fmtDate(c.date)) + "</small></div>";
+  }).join("") + "</div>";
+  var vids = d.videos || [], showV = S.showVids || 8;
+  html += "<h2 style='margin:6px 2px 8px'>New videos (" + vids.length + ")</h2>";
+  if (!vids.length) html += '<div class="panel note">No videos collected yet. The first daily run will fill this in.</div>';
+  html += vids.slice(0, showV).map(function (v) {
+    var tags = (v.battles || []).length ? v.battles.map(function (n) { var b = S.base.concat(S.disc).find(function (x) { return x.name === n; }); return b ? '<button class="tag war" style="border:0;--wc:' + warInfo(b.war).color + '" data-act="detail" data-id="' + esc(b.id) + '">' + esc(n) + "</button>" : '<span class="tag">' + esc(n) + "</span>"; }).join(" ")
+      : '<span class="tag new">Not matched — may be a battlefield we do not have yet</span>' + (v.guess ? ' <a class="tag" target="_blank" rel="noopener" href="https://en.wikipedia.org/w/index.php?search=' + encodeURIComponent(v.guess + " South Africa battle") + '">Search “' + esc(v.guess) + "”</a>" : "");
+    return '<div class="vrow' + (hl.has("v:" + v.id) ? " new" : "") + '"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + esc(v.id) + '"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/' + esc(v.id) + '/mqdefault.jpg"></a>' +
+      '<div class="t"><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=' + esc(v.id) + '">' + esc(v.title) + "</a><div class='note'>" + esc(fmtDate(v.published)) + (hl.has("v:" + v.id) ? " · <b>NEW</b>" : "") + "</div><div style='margin-top:4px'>" + tags + "</div></div></div>";
+  }).join("");
+  if (vids.length > showV) html += '<button class="btn" style="width:100%;margin-bottom:12px" data-act="moreVids">Show older videos</button>';
+  var disc = S.disc.filter(function (x) { return !S.hidden.has(x.id); });
+  html += "<h2 style='margin:14px 2px 6px'>Newly discovered battlefields (" + disc.length + ")</h2><div class='note' style='margin:0 2px 8px'>Found automatically on Wikidata and not in our list yet. They are unverified — dates, places and wars may be incomplete.</div>";
+  html += disc.length ? disc.map(function (b) { var x = S.pos ? Object.assign({}, b, { distKm: haversineKm(S.pos.lat, S.pos.lon, b.lat, b.lon) }) : b; return cardHTML(x); }).join("") : '<div class="panel note">Nothing new right now.</div>';
+  $("#updBody").innerHTML = html; paintReadButtons();
+}
+function setUpdStatus(msg, err) { var s = $("#updStatus"); s.className = "status" + (err ? " err" : ""); s.style.margin = "0 0 8px"; s.innerHTML = msg; }
+function statusLine() {
+  var last = store.get("bh_last_check", 0), lc = S.updates && S.updates.lastChange;
+  return "Last checked: <b>" + (last ? ago(last) : "never") + "</b><br>Data last changed: <b>" + (lc ? esc(fmtDate(lc)) : "not yet") + "</b>";
+}
+function checkUpdates(manual) {
+  setUpdStatus("Checking…");
+  var urls = updUrls(), i = 0;
+  function nextUrl() {
+    if (i >= urls.length) return Promise.resolve(null);
+    var u = urls[i++];
+    return fetchJson(u + (u.indexOf("?") < 0 ? "?" : "&") + "t=" + Date.now(), 12000, { cache: "no-store" }).then(function (j) { return j && Array.isArray(j.videos) ? j : nextUrl(); });
+  }
+  return nextUrl().then(function (data) {
+    if (!data) {
+      var c = store.get("bh_updates_cache", null);
+      if (c && !S.updates) applyUpdates(c);
+      setUpdStatus((c ? "Offline — showing the last saved data.<br>" : "Could not reach the update server.<br>") + statusLine(), true);
+      renderUpdates(S.newIds); renderHome(); return false;
+    }
+    var before = S.newIds.size; store.set("bh_updates_cache", data); store.set("bh_last_check", Date.now());
+    applyUpdates(data);
+    return fetchJson("data/battles.json?t=" + Date.now(), 12000, { cache: "no-store" }).then(function (j) {
+      if (Array.isArray(j) && j.length && JSON.stringify(j.map(function (x) { return x.name; })) !== JSON.stringify(S.base.map(function (x) { return x.name; }))) { setBase(j); applyUpdates(data); }
+    }).then(function () {
+      setUpdStatus((S.newIds.size ? "🆕 <b>" + S.newIds.size + " new item" + (S.newIds.size === 1 ? "" : "s") + "</b><br>" : "✅ Up to date.<br>") + statusLine());
+      renderUpdates(S.newIds); renderHome(); if (S.view === "map") drawMap();
+      if (manual) toast(S.newIds.size ? S.newIds.size + " new item(s) found" : "Already up to date");
+      if (S.view === "updates") markSeen();   // you are looking at them right now
+      return true;
+    });
+  });
+}
+function maybeAutoCheck() {
+  if (!$("#autoUpd").checked) return;
+  if (Date.now() - store.get("bh_last_check", 0) > UPD_INTERVAL) checkUpdates(false);
+}
+
+/* ================================================================ views / router */
+function showView(v) {
+  if (!document.getElementById("v-" + v)) v = "home";
+  S.view = v;
+  $$(".view").forEach(function (e) { e.classList.toggle("active", e.id === "v-" + v); });
+  $$("#nav button").forEach(function (b) { b.classList.toggle("on", b.dataset.view === v); });
+  if (v === "map") { initMap(); setTimeout(function () { S.map.invalidateSize(); drawMap(S._focus); S._focus = null; }, 60); }
+  if (v === "route") { initRoute(); setTimeout(function () { R.map.invalidateSize(); }, 60); }
+  if (v === "guide") { var f = $("#guideFrame"); if (!f.getAttribute("src")) f.src = "fieldguide.html"; }
+  if (v === "tour") renderTourLog();
+  if (v === "updates") { setUpdStatus(S.updates ? statusLine() : "Not checked yet."); renderUpdates(S.newIds); markSeen(); }
+  if (location.hash !== "#" + v) history.replaceState(null, "", "#" + v);
+}
+function showOnMap(id) { S._focus = id; closeSheet(); $("#banner").hidden = true; showView("map"); }
+
+/* ================================================================ install / share / SW */
+var deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferredPrompt = e; $("#installBtn").hidden = false; });
+window.addEventListener("appinstalled", function () { $("#installBtn").hidden = true; deferredPrompt = null; });
+function share() {
+  var data = { title: "Historical Battlefields of South Africa", text: "Explore the battlefields of South Africa on your phone:", url: location.href.split("#")[0] };
+  if (navigator.share) navigator.share(data).catch(function () {});
+  else if (navigator.clipboard) navigator.clipboard.writeText(data.url).then(function () { toast("Link copied — paste it into WhatsApp"); });
+  else toast(data.url);
+}
+loadVoiceManifest();
+if ("serviceWorker" in navigator) {
+  var hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js").catch(function () {});
+  navigator.serviceWorker.addEventListener("controllerchange", function () {
+    if (hadController) toast("App updated.", "Reload", function () { location.reload(); });
+    hadController = true;
+  });
+}
+
+/* ================================================================ events */
+var ACT = {
+  locate: locate, online: searchOnline,
+  info: toggleInfo, read: function (id) { readItem(id); },
+  map: function (id) { showOnMap(id); },
+  detail: function (id) { $("#banner").hidden = true; openSheet(id); },
+  closeSheet: closeSheet, closeBanner: function () { $("#banner").hidden = true; },
+  star: function (id, el) {
+    if (S.saved.has(id)) S.saved.delete(id); else S.saved.add(id);
+    store.set("bh_saved", Array.from(S.saved));
+    $$('[data-act="star"][data-id="' + id.replace(/"/g, '\\"') + '"]').forEach(function (b) { b.textContent = S.saved.has(id) ? "★" : "☆"; });
+    if (S.war === "SAVED") renderHome();
+  },
+  hide: function (id) { S.hidden.add(id); store.set("bh_hidden", Array.from(S.hidden)); rebuildIndex(); renderHome(); renderUpdates(S.newIds); toast("Hidden. It will stay hidden on this phone."); },
+  expand: function (id, el) {
+    var t = $(".wikitext", el.closest(".more")), c = t.classList.toggle("collapsed"); el.textContent = c ? "Read more ▼" : "Show less ▲";
+  },
+  mapLocate: function () { locate().then(function (ok) { if (ok && S.map) S.map.setView([S.pos.lat, S.pos.lon], 10); }); },
+  mapFit: function () { S._fitted = false; drawMap(); },
+  tourToggle: tourToggle,
+  voiceOffline: voiceOffline,
+  tourReset: function () { T.announced = {}; T.log = []; store.set("bh_tour_ann", {}); store.set("bh_tour_log", []); renderTourLog(); toast("Announcements cleared."); },
+  routeMyStart: function () {
+    initRoute(); locate().then(function (ok) { if (ok) { setRoutePt("start", S.pos.lat, S.pos.lon); R.map.setView([S.pos.lat, S.pos.lon], 8); } else toast("Could not get your location."); });
+  },
+  routeGo: routeGo,
+  checkNow: function () { checkUpdates(true); },
+  moreVids: function () { S.showVids = (S.showVids || 8) + 12; renderUpdates(new Set()); },
+  openUpdates: function () { showView("updates"); },
+  share: share,
+  install: function () { if (deferredPrompt) { deferredPrompt.prompt(); deferredPrompt = null; $("#installBtn").hidden = true; } }
+};
+document.addEventListener("click", function (e) {
+  unlockAudio();
+  var el = e.target.closest("[data-act]"); if (el) { var fn = ACT[el.dataset.act]; if (fn) { e.preventDefault(); fn(el.dataset.id, el, e); } return; }
+  var chip = e.target.closest(".chip"); if (chip) { S.war = chip.dataset.war; S.shown = 30; renderHome(); return; }
+  var nb = e.target.closest("#nav button"); if (nb) showView(nb.dataset.view);
+});
+$("#q").addEventListener("input", function (e) { S.q = e.target.value; S.shown = 30; renderHome(); });
+$("#radius").addEventListener("change", function (e) { S.radius = e.target.value === "all" ? "all" : +e.target.value; S.shown = 30; renderHome(); });
+$("#moreBtn").addEventListener("click", function () { S.shown += 30; renderHome(); });
+$("#mapWar").addEventListener("change", function (e) { S.war = e.target.value; renderHome(); drawMap(); });
+$("#autoUpd").checked = store.get("bh_auto", true);
+$("#autoUpd").addEventListener("change", function (e) { store.set("bh_auto", e.target.checked); });
+window.addEventListener("hashchange", function () { showView(location.hash.replace("#", "") || "home"); });
+
+/* ================================================================ boot */
+function boot() {
+  var cached = store.get("bh_battles_cache", null);
+  fetchJson("data/battles.json", 12000).then(function (j) {
+    if (Array.isArray(j) && j.length) { setBase(j); store.set("bh_battles_cache", j); }
+    else if (cached) setBase(cached);
+    var c = store.get("bh_updates_cache", null); if (c) applyUpdates(c);
+    renderHome(); showView(location.hash.replace("#", "") || "home");
+    if ($("#autoUpd").checked) checkUpdates(false);
+  });
+  setInterval(maybeAutoCheck, 5 * 60 * 1000);
+}
+boot();
+
+})();
+</script>
+</body>
+</html>

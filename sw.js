@@ -1,6 +1,7 @@
 // Service worker - Historical Battlefields of South Africa
 // Bump VERSION whenever you publish a new index.html so installed copies show the "updated" bar.
-const VERSION = "v1.0.0";
+const VERSION = "v1.1.0";
+const VOICE_CACHE = "bhvoice";   // recordings live here so an app update never deletes them (file names change when the text changes)
 const CACHE = "bh-" + VERSION;
 
 const SHELL = [
@@ -32,8 +33,22 @@ self.addEventListener("fetch", (e) => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;           // maps, Wikipedia, YouTube: straight to the network
 
+  // Voice recordings: saved copy first, fetched once and kept
+  if (/\/audio\/[^/]+\.mp3$/.test(url.pathname)) {
+    if (req.headers.has("range")) return;
+    e.respondWith((async () => {
+      const vc = await caches.open(VOICE_CACHE);
+      const hit = await vc.match(url.pathname);
+      if (hit) return hit;
+      const res = await fetch(req);
+      if (res.status === 200) { try { await vc.put(url.pathname, res.clone()); } catch (err) {} }
+      return res;
+    })());
+    return;
+  }
+
   // Fresh data first, saved copy when offline
-  if (url.pathname.endsWith("/data/updates.json") || url.pathname.endsWith("/data/battles.json")) {
+  if (url.pathname.endsWith("/data/updates.json") || url.pathname.endsWith("/data/battles.json") || url.pathname.endsWith("/audio/manifest.json")) {
     e.respondWith((async () => {
       try {
         const res = await fetch(req, { cache: "no-store" });

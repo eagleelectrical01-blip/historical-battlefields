@@ -1,0 +1,1252 @@
+[
+ {
+  "name": "Battle of Isandlwana",
+  "lat": -28.3561,
+  "lon": 30.6522,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Worst British defeat against an African force. 1,300+ British and allied troops killed. Zulu forces destroyed the British central column.",
+  "wikiTitle": "Battle of Isandlwana",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Isandlwana"
+ },
+ {
+  "name": "Battle of Rorke's Drift",
+  "lat": -28.3508,
+  "lon": 30.5269,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "139 British soldiers successfully defended the mission station against 3,000–4,000 Zulu warriors. 11 Victoria Crosses awarded — the most ever in a single action.",
+  "wikiTitle": "Battle of Rorke's Drift",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Rorke%27s_Drift"
+ },
+ {
+  "name": "Battle of Ulundi",
+  "lat": -28.3278,
+  "lon": 31.4161,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Final major battle of the Anglo-Zulu War. British square formation defeated the Zulu army and burned the royal kraal, ending organised Zulu resistance.",
+  "wikiTitle": "Battle of Ulundi",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Ulundi"
+ },
+ {
+  "name": "Battle of Khambula",
+  "lat": -27.7167,
+  "lon": 30.6167,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Decisive British victory that turned the tide after Isandlwana. Zulu suffered over 2,000 casualties attacking the fortified camp.",
+  "wikiTitle": "Battle of Khambula",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Khambula"
+ },
+ {
+  "name": "Battle of Gingindlovu",
+  "lat": -28.9167,
+  "lon": 31.5833,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "British relief column defeated a Zulu attack and broke the Siege of Eshowe.",
+  "wikiTitle": "Battle of Gingindlovu",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Gingindlovu"
+ },
+ {
+  "name": "Battle of Hlobane",
+  "lat": -27.7333,
+  "lon": 30.75,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Disastrous British defeat the day before Khambula. British raiding party routed on the plateau by Zulu forces.",
+  "wikiTitle": "Battle of Hlobane",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Hlobane"
+ },
+ {
+  "name": "Battle of Nyezane",
+  "lat": -28.75,
+  "lon": 31.5333,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "First British victory of the Anglo-Zulu War, fought the same morning as the disaster at Isandlwana.",
+  "wikiTitle": "Battle of Nyezane",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Nyezane"
+ },
+ {
+  "name": "Battle of Intombe",
+  "lat": -27.3833,
+  "lon": 30.5167,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Zulu forces ambushed a British supply convoy crossing the flooded Ntombe River. 62 soldiers killed.",
+  "wikiTitle": "Battle of Intombe",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Intombe"
+ },
+ {
+  "name": "Siege of Eshowe",
+  "lat": -28.8833,
+  "lon": 31.4667,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "British garrison besieged at Fort Eshowe for 68 days during the first invasion. Relieved after Gingindlovu.",
+  "wikiTitle": "Siege of Eshowe",
+  "itemUrl": "https://en.wikipedia.org/wiki/Siege_of_Eshowe"
+ },
+ {
+  "name": "Battle of Kambula Ridge (Second)",
+  "lat": -27.85,
+  "lon": 30.65,
+  "war": "ZULU",
+  "year": 1879,
+  "description": "Skirmish near the main Khambula position during the Anglo-Zulu War.",
+  "wikiTitle": "Battle of Khambula",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Khambula#second"
+ },
+ {
+  "name": "Battle of eTshaneni",
+  "lat": -27.5667,
+  "lon": 31.3,
+  "war": "ZULU",
+  "year": 1884,
+  "description": "Zulu civil war battle between the Usuthu and Mandlakazi factions after the defeat of Cetshwayo.",
+  "wikiTitle": "Battle of eTshaneni",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_eTshaneni"
+ },
+ {
+  "name": "Battle of Majuba Hill",
+  "lat": -27.4667,
+  "lon": 29.8333,
+  "war": "BOER1",
+  "year": 1881,
+  "description": "Decisive Boer victory. General Colley killed leading the British up the hill. Led to the Pretoria Convention restoring Transvaal self-government.",
+  "wikiTitle": "Battle of Majuba Hill",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Majuba_Hill"
+ },
+ {
+  "name": "Battle of Laing's Nek",
+  "lat": -27.4833,
+  "lon": 29.8833,
+  "war": "BOER1",
+  "year": 1881,
+  "description": "Boer forces repulsed three British attacks on the Drakensberg pass. General Colley's first defeat.",
+  "wikiTitle": "Battle of Laing's Nek",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Laing%27s_Nek"
+ },
+ {
+  "name": "Battle of Ingogo",
+  "lat": -27.5167,
+  "lon": 29.9,
+  "war": "BOER1",
+  "year": 1881,
+  "description": "British column ambushed at the Ingogo River. Over 150 British casualties before nightfall allowed escape.",
+  "wikiTitle": "Battle of Ingogo",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Ingogo"
+ },
+ {
+  "name": "Battle of Bronkhorstspruit",
+  "lat": -25.7833,
+  "lon": 28.75,
+  "war": "BOER1",
+  "year": 1880,
+  "description": "Opening battle of the First Boer War. Boers ambushed a British column near Pretoria. 57 killed, 101 wounded.",
+  "wikiTitle": "Battle of Bronkhorstspruit",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bronkhorstspruit"
+ },
+ {
+  "name": "Siege of Potchefstroom (First Boer War)",
+  "lat": -26.7144,
+  "lon": 27.1007,
+  "war": "BOER1",
+  "year": 1880,
+  "description": "Boer forces besieged the British garrison at Potchefstroom for 94 days.",
+  "wikiTitle": "Siege of Potchefstroom",
+  "itemUrl": "https://en.wikipedia.org/wiki/Siege_of_Potchefstroom"
+ },
+ {
+  "name": "Battle of Talana Hill",
+  "lat": -27.9833,
+  "lon": 30.1833,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Very first land battle of the Second Boer War. British took the hill but lost General Penn Symons, who died of wounds.",
+  "wikiTitle": "Battle of Talana Hill",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Talana_Hill"
+ },
+ {
+  "name": "Battle of Elandslaagte",
+  "lat": -28.3833,
+  "lon": 29.9833,
+  "war": "BOER",
+  "year": 1899,
+  "description": "British victory. General French and Colonel Hamilton routed a Boer force and captured their guns.",
+  "wikiTitle": "Battle of Elandslaagte",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Elandslaagte"
+ },
+ {
+  "name": "Battle of Lombard's Kop",
+  "lat": -28.5333,
+  "lon": 29.8167,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boers cut off Ladysmith, capturing British artillery and encircling 13,000 troops.",
+  "wikiTitle": "Battle of Lombard's Kop",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Lombard%27s_Kop"
+ },
+ {
+  "name": "Siege of Ladysmith",
+  "lat": -28.5667,
+  "lon": 29.7833,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boers besieged Ladysmith for 118 days with 13,500 British troops trapped. Relieved by Buller in February 1900.",
+  "wikiTitle": "Siege of Ladysmith",
+  "itemUrl": "https://en.wikipedia.org/wiki/Siege_of_Ladysmith"
+ },
+ {
+  "name": "Battle of Colenso",
+  "lat": -28.7333,
+  "lon": 29.8333,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Black Week disaster. Buller's 21,000 men repulsed at the Thukela River. 10 artillery guns lost.",
+  "wikiTitle": "Battle of Colenso",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Colenso"
+ },
+ {
+  "name": "Battle of Stormberg",
+  "lat": -31.2833,
+  "lon": 26.5333,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Black Week disaster in the Cape Colony. British force lost 700 men after getting lost in the dark.",
+  "wikiTitle": "Battle of Stormberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Stormberg"
+ },
+ {
+  "name": "Battle of Magersfontein",
+  "lat": -28.9333,
+  "lon": 24.8,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Black Week. Highland Brigade marched into concealed Boer trenches at night. 902 British casualties.",
+  "wikiTitle": "Battle of Magersfontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Magersfontein"
+ },
+ {
+  "name": "Battle of Modder River",
+  "lat": -28.9667,
+  "lon": 24.6333,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boers hidden in riverbank trenches pinned down British forces all day. Tactical draw.",
+  "wikiTitle": "Battle of Modder River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Modder_River"
+ },
+ {
+  "name": "Siege of Kimberley",
+  "lat": -28.7282,
+  "lon": 24.7499,
+  "war": "BOER",
+  "year": 1899,
+  "description": "124-day siege of the diamond city. Cecil Rhodes and De Beers mines besieged. Relieved by French's cavalry.",
+  "wikiTitle": "Siege of Kimberley",
+  "itemUrl": "https://en.wikipedia.org/wiki/Siege_of_Kimberley"
+ },
+ {
+  "name": "Siege of Mafeking",
+  "lat": -25.8653,
+  "lon": 25.6442,
+  "war": "BOER",
+  "year": 1899,
+  "description": "217-day siege led by Colonel Baden-Powell with 1,500 men. Relief on 17 May 1900 celebrated across the Empire.",
+  "wikiTitle": "Siege of Mafeking",
+  "itemUrl": "https://en.wikipedia.org/wiki/Siege_of_Mafeking"
+ },
+ {
+  "name": "Battle of Vaalkrans",
+  "lat": -28.65,
+  "lon": 29.65,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Failed British attempt to cross the Thukela River to relieve Ladysmith. Buller withdrew after 3 days.",
+  "wikiTitle": "Battle of Vaalkrans",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Vaalkrans"
+ },
+ {
+  "name": "Battle of Spionkop",
+  "lat": -28.6167,
+  "lon": 29.5333,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Bloodiest single day of the Boer War. British took the hilltop in fog but found themselves in a natural killing ground. 1,700 casualties.",
+  "wikiTitle": "Battle of Spion Kop",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Spion_Kop"
+ },
+ {
+  "name": "Battle of Tugela Heights",
+  "lat": -28.6833,
+  "lon": 29.65,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Buller finally broke through Boer lines after multiple failed attempts. Ladysmith relieved 5 days later.",
+  "wikiTitle": "Battle of Tugela Heights",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Tugela_Heights"
+ },
+ {
+  "name": "Battle of Paardeberg",
+  "lat": -28.9104,
+  "lon": 25.1735,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Roberts surrounded Cronjé and 4,000 Boers. Surrender on Majuba Day anniversary. Turning point of the war.",
+  "wikiTitle": "Battle of Paardeberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Paardeberg"
+ },
+ {
+  "name": "Battle of Poplar Grove",
+  "lat": -29.15,
+  "lon": 25.0167,
+  "war": "BOER",
+  "year": 1900,
+  "description": "British cavalry failed to cut off retreating Boers including Presidents Kruger and Steyn.",
+  "wikiTitle": "Battle of Poplar Grove",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Poplar_Grove"
+ },
+ {
+  "name": "Battle of Driefontein",
+  "lat": -29.2,
+  "lon": 25.3667,
+  "war": "BOER",
+  "year": 1900,
+  "description": "British victory on the advance to Bloemfontein. De Wet fought a rearguard action.",
+  "wikiTitle": "Battle of Driefontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Driefontein"
+ },
+ {
+  "name": "Battle of Sannah's Post",
+  "lat": -29.1333,
+  "lon": 26.3667,
+  "war": "BOER",
+  "year": 1900,
+  "description": "De Wet's masterpiece ambush. Captured the Bloemfontein waterworks, 7 guns and 428 prisoners.",
+  "wikiTitle": "Battle of Sannah's Post",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Sannah%27s_Post"
+ },
+ {
+  "name": "Battle of Roodewal",
+  "lat": -27.2986,
+  "lon": 27.5222,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 7 June 1900, at Roodewal railway siding near Koppies in the northern Free State. General Christiaan de Wet attacked a British supply depot guarded by the 4th Derbyshire Militia, who surrendered. The Boers took what they could carry and burned the rest, including the mails.",
+  "wikiTitle": "Battle of Roodewal",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Roodewal"
+ },
+ {
+  "name": "Battle of Diamond Hill",
+  "lat": -25.65,
+  "lon": 28.55,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Last pitched battle near Pretoria. Roberts and Botha fought for 2 days before Boers withdrew.",
+  "wikiTitle": "Battle of Diamond Hill",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Diamond_Hill"
+ },
+ {
+  "name": "Battle of Bergendal",
+  "lat": -25.0667,
+  "lon": 30.3167,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Last conventional battle before guerrilla war began. ZAR police unit held out against massive British attack.",
+  "wikiTitle": "Battle of Bergendal",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bergendal"
+ },
+ {
+  "name": "Battle of Nooitgedacht",
+  "lat": -25.8,
+  "lon": 27.55,
+  "war": "BOER",
+  "year": 1900,
+  "description": "De la Rey surprised General Clements in the Magaliesberg. 637 British casualties.",
+  "wikiTitle": "Battle of Nooitgedacht",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Nooitgedacht"
+ },
+ {
+  "name": "Battle of Tweefontein",
+  "lat": -27.5,
+  "lon": 26.75,
+  "war": "BOER",
+  "year": 1901,
+  "description": "De Wet's Christmas Day attack. Surprised a sleeping British camp, capturing 200 men and supplies.",
+  "wikiTitle": "Battle of Tweefontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Tweefontein"
+ },
+ {
+  "name": "Battle of Bakenlaagte",
+  "lat": -26.3333,
+  "lon": 30.3333,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Botha ambushed Colonel Benson's column. 235 British casualties.",
+  "wikiTitle": "Battle of Bakenlaagte",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bakenlaagte"
+ },
+ {
+  "name": "Battle of Tweebosch",
+  "lat": -26.5314,
+  "lon": 25.8101,
+  "war": "BOER",
+  "year": 1902,
+  "description": "De la Rey routed Methuen's column. Methuen himself captured — highest-ranking British officer taken prisoner.",
+  "wikiTitle": "Battle of Tweebosch",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Tweebosch"
+ },
+ {
+  "name": "Battle of Vlakfontein",
+  "lat": -26.55,
+  "lon": 27.55,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Boers ambushed a British mounted column in the western Transvaal.",
+  "wikiTitle": "Battle of Vlakfontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Vlakfontein"
+ },
+ {
+  "name": "Concentration Camp - Bloemfontein",
+  "lat": -29.1167,
+  "lon": 26.2167,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Largest British concentration camp. Over 26,000 Boer women and children died in the camps nationally.",
+  "wikiTitle": "Concentration camps in the Second Boer War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Concentration_camps_in_the_Second_Boer_War"
+ },
+ {
+  "name": "Battle of Grahamstown 1819",
+  "lat": -33.3042,
+  "lon": 26.5328,
+  "war": "FRONTIER",
+  "year": 1819,
+  "description": "Xhosa chief Makana led 10,000 warriors in an attack on the colonial capital. Repulsed by garrison and Khoi allies. Decisive frontier battle.",
+  "wikiTitle": "Battle of Grahamstown (1819)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Grahamstown_(1819)"
+ },
+ {
+  "name": "Amatola Campaign (War of the Axe)",
+  "lat": -32.65,
+  "lon": 27.15,
+  "war": "FRONTIER",
+  "year": 1847,
+  "description": "British operations in the Amatola Mountains against the Xhosa during the Seventh Frontier War.",
+  "wikiTitle": "Seventh Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Seventh_Frontier_War#amatola"
+ },
+ {
+  "name": "Battle of Boomah Pass",
+  "lat": -32.7,
+  "lon": 27.2,
+  "war": "FRONTIER",
+  "year": 1846,
+  "description": "Major engagement during the War of the Axe at the Boomah Pass in the Amatola foothills.",
+  "wikiTitle": "Seventh Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Seventh_Frontier_War#boomah"
+ },
+ {
+  "name": "Battle of Waterkloof",
+  "lat": -32.8333,
+  "lon": 26.9,
+  "war": "FRONTIER",
+  "year": 1851,
+  "description": "Prolonged guerrilla campaign in the Waterkloof ravines. Eighth Frontier War. British struggled to dislodge Xhosa fighters.",
+  "wikiTitle": "Eighth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Eighth_Frontier_War#waterkloof"
+ },
+ {
+  "name": "Fort Cox (Eighth Frontier War)",
+  "lat": -32.7333,
+  "lon": 27.1167,
+  "war": "FRONTIER",
+  "year": 1850,
+  "description": "British fort besieged and relieved during the War of Mlanjeni (Eighth Frontier War).",
+  "wikiTitle": "Eighth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Eighth_Frontier_War#fort_cox"
+ },
+ {
+  "name": "Battle of Debe Nek",
+  "lat": -32.8,
+  "lon": 26.95,
+  "war": "FRONTIER",
+  "year": 1851,
+  "description": "British forces ambushed in a pass during the Eighth Frontier War.",
+  "wikiTitle": "Eighth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Eighth_Frontier_War#debe_nek"
+ },
+ {
+  "name": "Battle of Centane (Ninth Frontier War)",
+  "lat": -32.4833,
+  "lon": 28.3333,
+  "war": "FRONTIER",
+  "year": 1878,
+  "description": "Final battle of the Ninth Frontier War. British forces defeated the last major Xhosa resistance.",
+  "wikiTitle": "Ninth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Ninth_Frontier_War"
+ },
+ {
+  "name": "Battle of Blood River (Ncome)",
+  "lat": -28.1889,
+  "lon": 30.3167,
+  "war": "VOORTREK",
+  "year": 1838,
+  "description": "470 Voortrekkers defeated 10,000–15,000 Zulu warriors. No Voortrekker deaths. 16 December is Day of the Vow (now Day of Reconciliation).",
+  "wikiTitle": "Battle of Blood River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Blood_River"
+ },
+ {
+  "name": "Battle of Italeni",
+  "lat": -28.6667,
+  "lon": 29.9167,
+  "war": "VOORTREK",
+  "year": 1838,
+  "description": "Zulu forces ambushed and routed a Voortrekker commando under Potgieter and Uys. Piet Uys killed.",
+  "wikiTitle": "Battle of Italeni",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Italeni"
+ },
+ {
+  "name": "Bloukrans / Weenen Massacre",
+  "lat": -28.9333,
+  "lon": 29.65,
+  "war": "VOORTREK",
+  "year": 1838,
+  "description": "Zulu forces killed 500+ Voortrekkers including women and children in night raids on three encampments.",
+  "wikiTitle": "Weenen massacre",
+  "itemUrl": "https://en.wikipedia.org/wiki/Weenen_massacre"
+ },
+ {
+  "name": "Battle of Vegkop",
+  "lat": -27.05,
+  "lon": 27.05,
+  "war": "VOORTREK",
+  "year": 1836,
+  "description": "First major battle of the Great Trek. 6,000 Ndebele attacked the Voortrekker laager. Boers repulsed the attack but lost all their livestock.",
+  "wikiTitle": "Battle of Vegkop",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Vegkop"
+ },
+ {
+  "name": "Battle of Mosega",
+  "lat": -26.0833,
+  "lon": 26.5833,
+  "war": "VOORTREK",
+  "year": 1837,
+  "description": "Combined Voortrekker and Rolong force destroyed Mzilikazi's Ndebele settlement at Mosega.",
+  "wikiTitle": "Battle of Mosega",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Mosega"
+ },
+ {
+  "name": "Battle of Kapain",
+  "lat": -25.6667,
+  "lon": 26.35,
+  "war": "VOORTREK",
+  "year": 1837,
+  "description": "Second major Voortrekker attack on Mzilikazi's Ndebele. Nine-day campaign drove Ndebele north of the Limpopo.",
+  "wikiTitle": "Battle of Kapain",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Kapain"
+ },
+ {
+  "name": "Thaba Bosiu (Moshoeshoe's stronghold)",
+  "lat": -29.5167,
+  "lon": 27.55,
+  "war": "BASOTHO",
+  "year": 1824,
+  "description": "Mountain fortress of Moshoeshoe I. Repeatedly attacked and never taken. Symbol of Basotho nationhood.",
+  "wikiTitle": "Thaba Bosiu",
+  "itemUrl": "https://en.wikipedia.org/wiki/Thaba_Bosiu"
+ },
+ {
+  "name": "Battle of Berea",
+  "lat": -29.35,
+  "lon": 27.75,
+  "war": "BASOTHO",
+  "year": 1852,
+  "description": "Basotho forces repulsed British General Cathcart's punitive expedition. British suffered significant losses.",
+  "wikiTitle": "Battle of Berea",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Berea"
+ },
+ {
+  "name": "Battle of Viervoet",
+  "lat": -28.8833,
+  "lon": 27.35,
+  "war": "BASOTHO",
+  "year": 1851,
+  "description": "Basotho cavalry defeated an Orange Free State commando. Major Basotho victory.",
+  "wikiTitle": "Battle of Viervoet",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Viervoet"
+ },
+ {
+  "name": "Morosi's Mountain",
+  "lat": -30.3167,
+  "lon": 27.55,
+  "war": "BASOTHO",
+  "year": 1879,
+  "description": "Cape Colony besieged the mountain fortress of Chief Morosi for 8 months before finally storming it.",
+  "wikiTitle": "Morosi's Mountain",
+  "itemUrl": "https://en.wikipedia.org/wiki/Morosi%27s_Mountain"
+ },
+ {
+  "name": "Gun War (Basotho Rebellion)",
+  "lat": -29.4667,
+  "lon": 27.7333,
+  "war": "BASOTHO",
+  "year": 1880,
+  "description": "Basotho revolt against Cape Colony disarmament policy. Resulted in Basutoland becoming a Crown protectorate — saving it from absorption into South Africa.",
+  "wikiTitle": "Gun War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Gun_War#rebellion"
+ },
+ {
+  "name": "Battle of Kolonyama",
+  "lat": -29.2167,
+  "lon": 27.9167,
+  "war": "BASOTHO",
+  "year": 1880,
+  "description": "Major engagement during the Gun War between colonial forces and Basotho fighters.",
+  "wikiTitle": "Gun War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Gun_War#kolonyama"
+ },
+ {
+  "name": "Battle of Mome Gorge",
+  "lat": -28.5833,
+  "lon": 31,
+  "war": "OTHER",
+  "year": 1906,
+  "description": "Final battle of the Bambatha Rebellion. Colonial forces trapped Zulu rebels in the gorge. Bambatha killed. Last armed Zulu resistance.",
+  "wikiTitle": "Battle of Mome Gorge",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Mome_Gorge"
+ },
+ {
+  "name": "Battle of Bobe Ridge",
+  "lat": -28.6333,
+  "lon": 30.95,
+  "war": "OTHER",
+  "year": 1906,
+  "description": "Early engagement of the Bambatha Rebellion in the Nkandla Forest area of Zululand.",
+  "wikiTitle": "Bambatha rebellion",
+  "itemUrl": "https://en.wikipedia.org/wiki/Bambatha_rebellion#bobe"
+ },
+ {
+  "name": "Mpanza Valley (Bambatha Rebellion)",
+  "lat": -29.0167,
+  "lon": 30.55,
+  "war": "OTHER",
+  "year": 1906,
+  "description": "Opening battles of the Bambatha Rebellion in the Mpanza Valley, Natal.",
+  "wikiTitle": "Bambatha rebellion",
+  "itemUrl": "https://en.wikipedia.org/wiki/Bambatha_rebellion#mpanza"
+ },
+ {
+  "name": "Battle of Tsate (Sekhukhune's Town)",
+  "lat": -24.7333,
+  "lon": 29.9,
+  "war": "OTHER",
+  "year": 1879,
+  "description": "British and colonial forces stormed Sekhukhune's fortified stronghold. King of the Bapedi captured.",
+  "wikiTitle": "Bapedi War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Bapedi_War"
+ },
+ {
+  "name": "First Bapedi-ZAR War (Lulu Mountains)",
+  "lat": -24.8,
+  "lon": 30.1,
+  "war": "OTHER",
+  "year": 1876,
+  "description": "ZAR forces under President Burgers failed to take Sekhukhune's stronghold in the Lulu Mountains.",
+  "wikiTitle": "Bapedi War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Bapedi_War#lulu_mountains"
+ },
+ {
+  "name": "Battle of Dithakong",
+  "lat": -26.45,
+  "lon": 23.5667,
+  "war": "OTHER",
+  "year": 1823,
+  "description": "Griqua horsemen and missionary allies defeated a Mantatee force during the Difaqane. First use of horses and guns against traditional forces on the highveld.",
+  "wikiTitle": "Battle of Dithakong",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Dithakong"
+ },
+ {
+  "name": "Battle of Mhlatuze River (Shaka era)",
+  "lat": -28.75,
+  "lon": 31.75,
+  "war": "OTHER",
+  "year": 1826,
+  "description": "Zulu forces under Shaka defeated the Ndwandwe in the final battle ending Ndwandwe power.",
+  "wikiTitle": "Zulu Kingdom",
+  "itemUrl": "https://en.wikipedia.org/wiki/Zulu_Kingdom"
+ },
+ {
+  "name": "Battle of Campbell (Griqua-Tlhaping)",
+  "lat": -28.7833,
+  "lon": 23.7,
+  "war": "OTHER",
+  "year": 1878,
+  "description": "Colonial forces defeated Griqua rebels under Waterboer who resisted annexation of Griqualand West.",
+  "wikiTitle": "Griqua",
+  "itemUrl": "https://en.wikipedia.org/wiki/Griqua"
+ },
+ {
+  "name": "Battle of Mushroom Valley (Maritz Rebellion)",
+  "lat": -29.25,
+  "lon": 26.3,
+  "war": "OTHER",
+  "year": 1914,
+  "description": "Government forces under Louis Botha defeated Afrikaner rebels who refused to fight Germany in WWI.",
+  "wikiTitle": "Maritz Rebellion",
+  "itemUrl": "https://en.wikipedia.org/wiki/Maritz_Rebellion"
+ },
+ {
+  "name": "Battle of Sandfontein (GSWA Campaign)",
+  "lat": -26.9333,
+  "lon": 17.4833,
+  "war": "OTHER",
+  "year": 1914,
+  "description": "German forces surrounded a South African column in the Namib Desert. Force surrendered after running out of water.",
+  "wikiTitle": "Battle of Sandfontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Sandfontein"
+ },
+ {
+  "name": "Battle of Trekkopjes (GSWA)",
+  "lat": -22.45,
+  "lon": 14.85,
+  "war": "OTHER",
+  "year": 1915,
+  "description": "South African forces defeated the German garrison in the South West Africa campaign of WWI.",
+  "wikiTitle": "Battle of Trekkopjes",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Trekkopjes"
+ },
+ {
+  "name": "Battle of Ndzundza Koppies (Mapoch's War)",
+  "lat": -25.4167,
+  "lon": 29.9,
+  "war": "OTHER",
+  "year": 1883,
+  "description": "ZAR forces besieged the Ndzundza Swazi in their mountain caves for months before they surrendered.",
+  "wikiTitle": "Mapoch's War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Mapoch%27s_War"
+ },
+ {
+  "name": "Battle of Muizenberg",
+  "lat": -34.1077,
+  "lon": 18.4674,
+  "war": "CAPE",
+  "year": 1795,
+  "description": "First battle fought on South African soil. British forces defeated the Dutch VOC garrison, capturing the Cape Colony for the first time. Gave Britain control of the vital sea route to India.",
+  "wikiTitle": "Battle of Muizenberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Muizenberg"
+ },
+ {
+  "name": "Battle of Blaauwberg",
+  "lat": -33.6833,
+  "lon": 18.4667,
+  "war": "CAPE",
+  "year": 1806,
+  "description": "British forces under General Baird defeated the Batavian (Dutch) garrison 20km north of Cape Town. Established permanent British rule over the Cape Colony. One of the most consequential battles in southern African history.",
+  "wikiTitle": "Battle of Blaauwberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Blaauwberg"
+ },
+ {
+  "name": "Slachtersnek Rebellion",
+  "lat": -32.5167,
+  "lon": 26.7667,
+  "war": "CAPE",
+  "year": 1815,
+  "description": "First Afrikaner rebellion against British rule. Five rebel leaders were hanged after the rope broke repeatedly — creating a powerful martyrdom myth that fuelled Boer resistance for generations.",
+  "wikiTitle": "Slachter's Nek Rebellion",
+  "itemUrl": "https://en.wikipedia.org/wiki/Slachter%27s_Nek_Rebellion"
+ },
+ {
+  "name": "Battle of Grahamstown (1819)",
+  "lat": -33.3042,
+  "lon": 26.5328,
+  "war": "CAPE",
+  "year": 1819,
+  "description": "Xhosa prophet Makana led 10,000 warriors in a dawn attack on the colonial town. Repulsed by a small garrison and allied forces. Makana surrendered shortly after to end the war.",
+  "wikiTitle": "Battle of Grahamstown (1819)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Grahamstown_(1819)#cape"
+ },
+ {
+  "name": "Battle of Kraaipan",
+  "lat": -26.5833,
+  "lon": 24.6833,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Very first battle of the Second Boer War, fought 12 October 1899 — one day after war was declared. Boers captured a British armoured train near Mafeking, opening the campaign.",
+  "wikiTitle": "Battle of Kraaipan",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Kraaipan"
+ },
+ {
+  "name": "Battle of Belmont",
+  "lat": -29.4333,
+  "lon": 24.3,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Methuen's column defeated Boer forces in the Northern Cape on the march to relieve Kimberley. Hard-fought British victory with significant casualties on both sides.",
+  "wikiTitle": "Battle of Belmont (1899)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Belmont_(1899)"
+ },
+ {
+  "name": "Battle of Graspan (Enslin)",
+  "lat": -29.35,
+  "lon": 24.35,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Second battle of Methuen's advance to Kimberley, two days after Belmont. British Naval Brigade stormed Boer kopjes. Significant losses on both sides along the N12 route.",
+  "wikiTitle": "Battle of Graspan",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Graspan"
+ },
+ {
+  "name": "Battle of Colesberg",
+  "lat": -30.7167,
+  "lon": 25.1,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Series of engagements around Colesberg from December 1899 to February 1900. Boers under De la Rey prevented British from advancing northward through the Cape Colony for months.",
+  "wikiTitle": "Colesberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Colesberg"
+ },
+ {
+  "name": "Battle of Stormberg Junction",
+  "lat": -31.2833,
+  "lon": 26.5333,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Black Week disaster. General Gatacre's force got lost at night and blundered into Boer positions. Over 600 British captured or killed. Part of the catastrophic Black Week of December 1899.",
+  "wikiTitle": "Battle of Stormberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Stormberg#cape_colony"
+ },
+ {
+  "name": "De Wet's Cape Invasion (Hanover Road)",
+  "lat": -31.0667,
+  "lon": 24.4167,
+  "war": "BOER",
+  "year": 1901,
+  "description": "General Christiaan de Wet led a Boer commando deep into the Cape Colony in early 1901, evading large British columns in the Karoo. A famous episode of guerrilla warfare.",
+  "wikiTitle": "Christiaan de Wet",
+  "itemUrl": "https://en.wikipedia.org/wiki/Christiaan_de_Wet#Cape_Colony_invasion"
+ },
+ {
+  "name": "Concentration Camp – Springfontein",
+  "lat": -30.25,
+  "lon": 25.7167,
+  "war": "BOER",
+  "year": 1901,
+  "description": "One of the largest British concentration camps in the Karoo region. Thousands of Boer women, children and Black South Africans were interned here under terrible conditions.",
+  "wikiTitle": "Concentration camps in the Second Boer War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Concentration_camps_in_the_Second_Boer_War#springfontein"
+ },
+ {
+  "name": "Concentration Camp – Bethulie",
+  "lat": -30.5167,
+  "lon": 25.9833,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Major Karoo concentration camp where Emily Hobhouse exposed the terrible conditions to the British public, triggering a national scandal and eventually an inquiry.",
+  "wikiTitle": "Concentration camps in the Second Boer War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Concentration_camps_in_the_Second_Boer_War#bethulie"
+ },
+ {
+  "name": "Battle of Matjiesfontein",
+  "lat": -33.2333,
+  "lon": 20.5833,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Strategic Karoo railway junction garrisoned by British forces. Site of Boer guerrilla operations in the Western Cape during the latter phases of the war.",
+  "wikiTitle": "Matjiesfontein",
+  "itemUrl": "https://en.wikipedia.org/wiki/Matjiesfontein"
+ },
+ {
+  "name": "Battle of Boomplaats",
+  "lat": -29.75,
+  "lon": 25.5833,
+  "war": "VOORTREK",
+  "year": 1848,
+  "description": "British forces under Sir Harry Smith defeated a Boer force under Andries Pretorius near the Orange River. Led to British annexation of the territory between the Orange and Vaal rivers as the Orange River Sovereignty.",
+  "wikiTitle": "Battle of Boomplaats",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Boomplaats"
+ },
+ {
+  "name": "Battle of Zwartkoppen",
+  "lat": -26.25,
+  "lon": 28,
+  "war": "VOORTREK",
+  "year": 1854,
+  "description": "Engagement between Voortrekker factions and Batlapin people in the Transvaal as Boer settlers consolidated control over the interior.",
+  "wikiTitle": "Voortrekkers",
+  "itemUrl": "https://en.wikipedia.org/wiki/Voortrekkers"
+ },
+ {
+  "name": "Battle of Congella (Natal Republic)",
+  "lat": -29.8667,
+  "lon": 31.0167,
+  "war": "VOORTREK",
+  "year": 1842,
+  "description": "Voortrekkers under Pretorius ambushed a British column at Congella near Durban Bay. British force under Captain Smith was routed. Led to the eventual British annexation of Natal.",
+  "wikiTitle": "Battle of Congella",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Congella"
+ },
+ {
+  "name": "Griqua Battle of Swartkoppies",
+  "lat": -29.8833,
+  "lon": 25.3167,
+  "war": "VOORTREK",
+  "year": 1845,
+  "description": "Battle between Griqua forces under Adam Kok III and Voortrekker settlers who refused to leave Griqua territory. Voortrekkers defeated. Part of the broader contest for the interior.",
+  "wikiTitle": "Adam Kok III",
+  "itemUrl": "https://en.wikipedia.org/wiki/Adam_Kok_III"
+ },
+ {
+  "name": "Battle of Ndondakusuka",
+  "lat": -29.3167,
+  "lon": 31.2667,
+  "war": "VOORTREK",
+  "year": 1856,
+  "description": "Massive Zulu civil war battle between the USuthu faction (supporting Cetshwayo) and the iziGqoza (supporting Mbuyazi). Estimated 5,000–7,000 killed — one of the bloodiest battles in southern African history.",
+  "wikiTitle": "Battle of Ndondakusuka",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Ndondakusuka"
+ },
+ {
+  "name": "Battle of Wepener",
+  "lat": -29.7333,
+  "lon": 27.0333,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Boer forces besieged a colonial (Basutoland Mounted Police) garrison at Wepener for 16 days. The garrison held out until relieved, in one of the few successful defensive sieges of the war.",
+  "wikiTitle": "Battle of Wepener",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Wepener"
+ },
+ {
+  "name": "Battle of Abrahamskraal",
+  "lat": -30.15,
+  "lon": 25.55,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Engagement in the central Free State during Lord Roberts' advance to Bloemfontein. Part of the sweeping British offensive of February–March 1900.",
+  "wikiTitle": "Second Boer War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Second_Boer_War#abrahamskraal"
+ },
+ {
+  "name": "Battle of Surrender Hill (Doornkop)",
+  "lat": -26.2167,
+  "lon": 27.7833,
+  "war": "BOER",
+  "year": 1900,
+  "description": "British forces trapped and forced the surrender of a Boer commando near Johannesburg. Also the site where the Jameson Raiders surrendered in 1896.",
+  "wikiTitle": "Battle of Doornkop",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Doornkop"
+ },
+ {
+  "name": "Battle of Rooiwal",
+  "lat": -26.83,
+  "lon": 25.31,
+  "war": "BOER",
+  "year": 1902,
+  "description": "Second Boer War, 11 April 1902, on the farm Rooiwal about 20 km south-west of Delareyville, where the Harts and Brak rivers meet. About 1,700 Boers under Commandant Potgieter and General Kemp charged on horseback at Colonel Kekewich's entrenched column and were beaten off, and Potgieter was killed. It was the last major set-piece battle of the war.",
+  "wikiTitle": "Battle of Rooiwal",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Rooiwal"
+ },
+ {
+  "name": "Battle of Harts River",
+  "lat": -27,
+  "lon": 24.8833,
+  "war": "BOER",
+  "year": 1902,
+  "description": "Large engagement near Wolmaransstad just weeks before the Peace of Vereeniging. One of De la Rey's last significant actions of the war.",
+  "wikiTitle": "Battle of Harts River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Harts_River_(1902)"
+ },
+ {
+  "name": "Jameson Raid (Doornkop)",
+  "lat": -26.2167,
+  "lon": 27.7833,
+  "war": "BOER",
+  "year": 1896,
+  "description": "Dr Leander Starr Jameson led 500 BSAC police in a failed coup attempt to overthrow the ZAR government. Surrendered at Doornkop. The raid inflamed Boer-British tensions and directly contributed to the outbreak of the Second Boer War.",
+  "wikiTitle": "Jameson Raid",
+  "itemUrl": "https://en.wikipedia.org/wiki/Jameson_Raid"
+ },
+ {
+  "name": "Battle of Willow Grange",
+  "lat": -29.3333,
+  "lon": 29.8667,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boer forces ambushed a British column south of Estcourt in Natal in the opening weeks of the war. Slowed the British response to the Natal invasion.",
+  "wikiTitle": "Battle of Willow Grange",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Willow_Grange"
+ },
+ {
+  "name": "Battle of Modderspruit",
+  "lat": -28.5167,
+  "lon": 29.8833,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boer forces cut off British cavalry during the operations leading to the siege of Ladysmith. Part of the same day's fighting as Lombard's Kop.",
+  "wikiTitle": "Battle of Modderspruit",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Modderspruit"
+ },
+ {
+  "name": "Battle of Hlangwane Hill",
+  "lat": -28.7667,
+  "lon": 29.85,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Buller captured the strategically vital Hlangwane Hill south of the Thukela River — the key to finally breaking through to relieve Ladysmith.",
+  "wikiTitle": "Battle of Hlangwane",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Hlangwane"
+ },
+ {
+  "name": "Battle of Dundee (Glencoe)",
+  "lat": -28.1667,
+  "lon": 30.2333,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Boers shelled the British camp at Dundee from Talana Hill. Fought on the same day as Talana Hill — together they comprised the opening actions of the Natal campaign.",
+  "wikiTitle": "Battle of Talana Hill",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Talana_Hill#dundee"
+ },
+ {
+  "name": "Battle of Dontsa (Fifth Frontier War)",
+  "lat": -33,
+  "lon": 27.1,
+  "war": "FRONTIER",
+  "year": 1819,
+  "description": "British forces pursued Xhosa forces deep into enemy territory during the Fifth Frontier War. Part of the series of conflicts along the Great Fish River frontier.",
+  "wikiTitle": "Fifth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Fifth_Frontier_War"
+ },
+ {
+  "name": "Battle of Trompetter's Drift (Sixth Frontier War)",
+  "lat": -33.1667,
+  "lon": 27.05,
+  "war": "FRONTIER",
+  "year": 1835,
+  "description": "Major engagement of the Sixth Frontier War (War of Hintsa). British and Boer forces fought Xhosa warriors under Hintsa at the Kei River crossings.",
+  "wikiTitle": "Sixth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Sixth_Frontier_War"
+ },
+ {
+  "name": "Death of Hintsa (Sixth Frontier War)",
+  "lat": -32.7,
+  "lon": 27.7,
+  "war": "FRONTIER",
+  "year": 1835,
+  "description": "Xhosa paramount chief Hintsa was killed by British forces while allegedly attempting to escape after surrendering. His death remains highly controversial and is a painful memory in Xhosa history.",
+  "wikiTitle": "Hintsa",
+  "itemUrl": "https://en.wikipedia.org/wiki/Hintsa"
+ },
+ {
+  "name": "Battle of Gwanga (Seventh Frontier War)",
+  "lat": -32.85,
+  "lon": 27.4,
+  "war": "FRONTIER",
+  "year": 1846,
+  "description": "Large engagement during the War of the Axe. British forces under General Somerset fought Xhosa warriors under Sandile near the Gwanga River.",
+  "wikiTitle": "Seventh Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Seventh_Frontier_War#gwanga"
+ },
+ {
+  "name": "Battle of Milk Bush (Eighth Frontier War)",
+  "lat": -32.9167,
+  "lon": 26.85,
+  "war": "FRONTIER",
+  "year": 1850,
+  "description": "Opening battle of the Eighth Frontier War (War of Mlanjeni). British column ambushed near Fort White. One of the worst British defeats of the Frontier Wars.",
+  "wikiTitle": "Eighth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Eighth_Frontier_War#milk_bush"
+ },
+ {
+  "name": "Battle of Elandsfontein (Sekhukhune War)",
+  "lat": -25.5,
+  "lon": 28.3667,
+  "war": "OTHER",
+  "year": 1877,
+  "description": "British forces clashed with ZAR (Transvaal Republic) irregulars during the confused period of British annexation of the Transvaal in 1877.",
+  "wikiTitle": "Annexation of the Transvaal",
+  "itemUrl": "https://en.wikipedia.org/wiki/Annexation_of_the_Transvaal"
+ },
+ {
+  "name": "Battle of Blood River Poort",
+  "lat": -27.8333,
+  "lon": 30.35,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Botha ambushed and routed a British mounted infantry column near Dundee during the guerrilla phase of the Boer War. One of Botha's most successful guerrilla actions.",
+  "wikiTitle": "Battle of Blood River Poort",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Blood_River_Poort"
+ },
+ {
+  "name": "Battle of Groenkop",
+  "lat": -28.1167,
+  "lon": 28.9167,
+  "war": "BOER",
+  "year": 1901,
+  "description": "De Wet's forces launched a night attack on a British camp on a hilltop in the eastern Free State. Successful Boer surprise attack during the guerrilla phase.",
+  "wikiTitle": "Battle of Groenkop",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Groenkop"
+ },
+ {
+  "name": "Battle of Moedwil",
+  "lat": -25.55,
+  "lon": 26.4167,
+  "war": "BOER",
+  "year": 1901,
+  "description": "De la Rey attacked a British garrison at Moedwil near Rustenburg in the western Transvaal. Boer forces inflicted significant casualties before withdrawing.",
+  "wikiTitle": "Battle of Moedwil",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Moedwil"
+ },
+ {
+  "name": "Battle of Yzer Spruit",
+  "lat": -26.1667,
+  "lon": 25.7333,
+  "war": "BOER",
+  "year": 1902,
+  "description": "De la Rey ambushed and captured the supplies of a British column near Lichtenburg in the final months of the Boer War.",
+  "wikiTitle": "Battle of Yzer Spruit",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Yzer_Spruit"
+ },
+ {
+  "name": "Khoikhoi-Dutch Wars (Cape Colony)",
+  "lat": -33.9249,
+  "lon": 18.4241,
+  "war": "CAPE",
+  "year": 1659,
+  "description": "First recorded wars in South African history between the Dutch settlers and the Khoikhoi people over land and cattle. The first Khoikhoi-Dutch War began in 1659 after the Dutch established their fort at the Cape in 1652.",
+  "wikiTitle": "Khoikhoi-Dutch Wars",
+  "itemUrl": "https://en.wikipedia.org/wiki/Khoikhoi%E2%80%93Dutch_Wars"
+ },
+ {
+  "name": "Battle of the Kei (Ninth Frontier War)",
+  "lat": -32.6833,
+  "lon": 28.3667,
+  "war": "FRONTIER",
+  "year": 1877,
+  "description": "Opening engagement of the Ninth Frontier War (Gcaleka War). Colonial forces crossed the Kei River to attack Gcaleka Xhosa, triggering the final Frontier War.",
+  "wikiTitle": "Ninth Frontier War",
+  "itemUrl": "https://en.wikipedia.org/wiki/Ninth_Frontier_War#kei"
+ },
+ {
+  "name": "Battle of Biddulphsberg",
+  "lat": -28.2776,
+  "lon": 27.7615,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 29 May 1900, about 13 km east of Senekal in the Free State. Some 400 Boers under Commandant A. I. de Villiers held a hill against General Rundle's column of roughly 4,000 men. A grass fire swept the battlefield and the British withdrew.",
+  "wikiTitle": "Battle of Biddulphsberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Biddulphsberg"
+ },
+ {
+  "name": "Battle of Bothaville",
+  "lat": -27.383,
+  "lon": 26.617,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 6 November 1900, in the northern Free State. British mounted columns surprised General Christiaan de Wet's Boer laager at dawn. The Boers lost several guns and prisoners.",
+  "wikiTitle": "Battle of Bothaville",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bothaville"
+ },
+ {
+  "name": "Battle of Elands River (Modderfontein, 1901)",
+  "lat": -31.8508,
+  "lon": 26.1678,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Second Boer War, 17 September 1901, near the Elands River Poort in the Eastern Cape. A Boer raiding force under Jan Smuts destroyed a British cavalry squadron of the 17th Lancers on the farm Modderfontein. Not the same as the 1900 Siege of Elands River in the Transvaal.",
+  "wikiTitle": "Battle of Elands River (1901)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Elands_River_(1901)"
+ },
+ {
+  "name": "Battle of Groenkloof",
+  "lat": -32.3156,
+  "lon": 24.97,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Second Boer War, 5 September 1901, near Petersburg in the Cape Colony. A British column under Colonel Harry Scobell defeated and captured a small Boer commando led by Commandant Lotter.",
+  "wikiTitle": "Battle of Groenkloof",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Groenkloof"
+ },
+ {
+  "name": "Battle of Kakamas",
+  "lat": -28.7583,
+  "lon": 20.6222,
+  "war": "OTHER",
+  "year": 1915,
+  "description": "First World War, 4 February 1915, on the Orange River in the Northern Cape. A German Schutztruppe force under Major Ritter attacked to seize two river fords, but South African troops under Colonel van Deventer stopped them from crossing. A memorial to the German dead stands in the Kakamas cemetery.",
+  "wikiTitle": "Battle of Kakamas",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Kakamas"
+ },
+ {
+  "name": "Battle of Mostertshoek",
+  "lat": -29.65,
+  "lon": 26.1667,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 3 to 4 April 1900, on the farm Mostertshoek about 6 km east of Reddersburg in the Free State. Free State commandos defeated a British force of infantry and mounted infantry.",
+  "wikiTitle": "Battle of Mostertshoek",
+  "itemUrl": "https://www.wikidata.org/wiki/Q2889405"
+ },
+ {
+  "name": "Battle of Rietfontein",
+  "lat": -28.4739,
+  "lon": 29.8222,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Second Boer War, 24 October 1899, north-east of Ladysmith in Natal. General White's force attacked Boer positions to cover the retreat of the Dundee column into Ladysmith. The fight was indecisive.",
+  "wikiTitle": "Battle of Rietfontein",
+  "itemUrl": "https://www.wikidata.org/wiki/Q65964503"
+ },
+ {
+  "name": "Battle of Saldanha Bay",
+  "lat": -33.0167,
+  "lon": 17.95,
+  "war": "OTHER",
+  "year": 1781,
+  "description": "Fourth Anglo-Dutch War, 21 July 1781. A British squadron under Commodore George Johnstone attacked Dutch East India Company ships anchored in Saldanha Bay on the West Coast and captured several of them.",
+  "wikiTitle": "Battle of Saldanha Bay (1781)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Saldanha_Bay_(1781)"
+ },
+ {
+  "name": "Battle of Salt River (1510)",
+  "lat": -33.9267,
+  "lon": 18.4719,
+  "war": "OTHER",
+  "year": 1510,
+  "description": "1 March 1510, at Table Bay. The Portuguese Viceroy Dom Francisco de Almeida, on his way home from India, was killed with about 50 of his men in a clash with the Khoikhoi near the Salt River.",
+  "wikiTitle": "Battle of Salt River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Salt_River"
+ },
+ {
+  "name": "Battle of Veertien Strome (Fourteen Streams)",
+  "lat": -28.0931,
+  "lon": 24.8768,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 4 to 6 May 1900, at the Vaal River crossing and railway bridge near Warrenton on the Northern Cape and Free State border. Boer forces under Sarel du Toit fought the British column advancing towards the Transvaal.",
+  "wikiTitle": "Battle of Veertien Strome",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Veertien_Strome"
+ },
+ {
+  "name": "Battle of Wagon Hill (Platrand)",
+  "lat": -28.5878,
+  "lon": 29.7717,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Siege of Ladysmith, 6 January 1900. The Boers stormed the British positions on Wagon Hill and Caesar's Camp on the Platrand ridge south of the town. After a day of very heavy fighting they were driven off.",
+  "wikiTitle": "Battle of Platrand",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Platrand"
+ },
+ {
+  "name": "Battle of Zand River",
+  "lat": -28.1707,
+  "lon": 27.0354,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 10 to 11 May 1900, in the Free State. During Lord Roberts' advance from Bloemfontein towards Pretoria the Boers made a stand along the Zand River, then fell back and left the road to Kroonstad open.",
+  "wikiTitle": "Battle of Zand River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Zand_River"
+ }
+]
