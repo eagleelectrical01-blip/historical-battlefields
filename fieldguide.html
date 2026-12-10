@@ -227,7 +227,7 @@ function renderBattle(index){
   eid("tb-t").textContent = b.n;
   var murl = "https://www.google.com/maps?q=" + b.lat + "," + b.lon;
   var yurl = "https://www.youtube.com/results?search_query=" + encodeURIComponent(b.n + " South Africa battle history");
-  var ypl  = "https://www.youtube.com/playlist?list=PLcMqTypPJHD0fmxL3sQZiay3SGJbYIvJi";
+  var ypl  = "https://www.youtube.com/results?search_query=History+of+South+Africa+Battles";
   var prevIdx = index - 1;
   var nextIdx = index + 1;
   var prevDis = index === 0 ? " disabled" : "";
@@ -297,7 +297,7 @@ function renderBattle(index){
   ytBtn2.className = "yt-btn yt-btn2";
   ytBtn2.href = ypl;
   ytBtn2.target = "_blank";
-  ytBtn2.innerHTML = "&#9654; History Africa Battlefields Series";
+  ytBtn2.innerHTML = "&#9654; History of South Africa Battles";
   ytWrap.appendChild(ytBtn);
   ytWrap.appendChild(ytBtn2);
   art.appendChild(ytWrap);
