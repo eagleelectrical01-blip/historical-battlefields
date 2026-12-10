@@ -1,10 +1,40 @@
 {
   "_help": "rejected: Wikidata IDs (e.g. Q12345) or names you never want listed as discovered battlefields. aliases: extra words that should link a YouTube video to a battle already in battles.json.",
-  "rejected": [],
+  "rejected": [
+    "Q1286274",
+    "Q2889803",
+    "Q2889933",
+    "Q2890273",
+    "Q2890347",
+    "Q5123963",
+    "Q736490"
+  ],
   "aliases": {
-    "Amatola Campaign (War of the Axe)": ["war of the axe"],
-    "Battle of Blood River (Ncome)": ["blood river", "ncome"],
-    "Battle of Majuba Hill": ["majuba"],
-    "Siege of Mafeking": ["mafikeng"]
+    "Amatola Campaign (War of the Axe)": [
+      "war of the axe"
+    ],
+    "Battle of Blood River (Ncome)": [
+      "blood river",
+      "ncome"
+    ],
+    "Battle of Majuba Hill": [
+      "majuba"
+    ],
+    "Siege of Mafeking": [
+      "mafikeng"
+    ],
+    "Battle of Ingogo": [
+      "schuinshoogte",
+      "ingogo heights"
+    ],
+    "Battle of Vaalkrans": [
+      "vaal krantz",
+      "vaal kranz"
+    ],
+    "Battle of Sannah's Post": [
+      "sanna's post",
+      "sannas post",
+      "koorn spruit"
+    ]
   }
 }

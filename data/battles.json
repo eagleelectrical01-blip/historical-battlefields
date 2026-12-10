@@ -1128,5 +1128,125 @@
   "description": "Opening engagement of the Ninth Frontier War (Gcaleka War). Colonial forces crossed the Kei River to attack Gcaleka Xhosa, triggering the final Frontier War.",
   "wikiTitle": "Ninth Frontier War",
   "itemUrl": "https://en.wikipedia.org/wiki/Ninth_Frontier_War#kei"
+ },
+ {
+  "name": "Battle of Biddulphsberg",
+  "lat": -28.2776,
+  "lon": 27.7615,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 29 May 1900, about 13 km east of Senekal in the Free State. Some 400 Boers under Commandant A. I. de Villiers held a hill against General Rundle's column of roughly 4,000 men. A grass fire swept the battlefield and the British withdrew.",
+  "wikiTitle": "Battle of Biddulphsberg",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Biddulphsberg"
+ },
+ {
+  "name": "Battle of Bothaville",
+  "lat": -27.383,
+  "lon": 26.617,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 6 November 1900, in the northern Free State. British mounted columns surprised General Christiaan de Wet's Boer laager at dawn. The Boers lost several guns and prisoners.",
+  "wikiTitle": "Battle of Bothaville",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Bothaville"
+ },
+ {
+  "name": "Battle of Elands River (Modderfontein, 1901)",
+  "lat": -31.8508,
+  "lon": 26.1678,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Second Boer War, 17 September 1901, near the Elands River Poort in the Eastern Cape. A Boer raiding force under Jan Smuts destroyed a British cavalry squadron of the 17th Lancers on the farm Modderfontein. Not the same as the 1900 Siege of Elands River in the Transvaal.",
+  "wikiTitle": "Battle of Elands River (1901)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Elands_River_(1901)"
+ },
+ {
+  "name": "Battle of Groenkloof",
+  "lat": -32.3156,
+  "lon": 24.97,
+  "war": "BOER",
+  "year": 1901,
+  "description": "Second Boer War, 5 September 1901, near Petersburg in the Cape Colony. A British column under Colonel Harry Scobell defeated and captured a small Boer commando led by Commandant Lotter.",
+  "wikiTitle": "Battle of Groenkloof",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Groenkloof"
+ },
+ {
+  "name": "Battle of Kakamas",
+  "lat": -28.7583,
+  "lon": 20.6222,
+  "war": "OTHER",
+  "year": 1915,
+  "description": "First World War, 4 February 1915, on the Orange River in the Northern Cape. A German Schutztruppe force under Major Ritter attacked to seize two river fords, but South African troops under Colonel van Deventer stopped them from crossing. A memorial to the German dead stands in the Kakamas cemetery.",
+  "wikiTitle": "Battle of Kakamas",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Kakamas"
+ },
+ {
+  "name": "Battle of Mostertshoek",
+  "lat": -29.65,
+  "lon": 26.1667,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 3 to 4 April 1900, on the farm Mostertshoek about 6 km east of Reddersburg in the Free State. Free State commandos defeated a British force of infantry and mounted infantry.",
+  "wikiTitle": "Battle of Mostertshoek",
+  "itemUrl": "https://www.wikidata.org/wiki/Q2889405"
+ },
+ {
+  "name": "Battle of Rietfontein",
+  "lat": -28.4739,
+  "lon": 29.8222,
+  "war": "BOER",
+  "year": 1899,
+  "description": "Second Boer War, 24 October 1899, north-east of Ladysmith in Natal. General White's force attacked Boer positions to cover the retreat of the Dundee column into Ladysmith. The fight was indecisive.",
+  "wikiTitle": "Battle of Rietfontein",
+  "itemUrl": "https://www.wikidata.org/wiki/Q65964503"
+ },
+ {
+  "name": "Battle of Saldanha Bay",
+  "lat": -33.0167,
+  "lon": 17.95,
+  "war": "OTHER",
+  "year": 1781,
+  "description": "Fourth Anglo-Dutch War, 21 July 1781. A British squadron under Commodore George Johnstone attacked Dutch East India Company ships anchored in Saldanha Bay on the West Coast and captured several of them.",
+  "wikiTitle": "Battle of Saldanha Bay (1781)",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Saldanha_Bay_(1781)"
+ },
+ {
+  "name": "Battle of Salt River (1510)",
+  "lat": -33.9267,
+  "lon": 18.4719,
+  "war": "OTHER",
+  "year": 1510,
+  "description": "1 March 1510, at Table Bay. The Portuguese Viceroy Dom Francisco de Almeida, on his way home from India, was killed with about 50 of his men in a clash with the Khoikhoi near the Salt River.",
+  "wikiTitle": "Battle of Salt River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Salt_River"
+ },
+ {
+  "name": "Battle of Veertien Strome (Fourteen Streams)",
+  "lat": -28.0931,
+  "lon": 24.8768,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 4 to 6 May 1900, at the Vaal River crossing and railway bridge near Warrenton on the Northern Cape and Free State border. Boer forces under Sarel du Toit fought the British column advancing towards the Transvaal.",
+  "wikiTitle": "Battle of Veertien Strome",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Veertien_Strome"
+ },
+ {
+  "name": "Battle of Wagon Hill (Platrand)",
+  "lat": -28.5878,
+  "lon": 29.7717,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Siege of Ladysmith, 6 January 1900. The Boers stormed the British positions on Wagon Hill and Caesar's Camp on the Platrand ridge south of the town. After a day of very heavy fighting they were driven off.",
+  "wikiTitle": "Battle of Platrand",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Platrand"
+ },
+ {
+  "name": "Battle of Zand River",
+  "lat": -28.1707,
+  "lon": 27.0354,
+  "war": "BOER",
+  "year": 1900,
+  "description": "Second Boer War, 10 to 11 May 1900, in the Free State. During Lord Roberts' advance from Bloemfontein towards Pretoria the Boers made a stand along the Zand River, then fell back and left the road to Kroonstad open.",
+  "wikiTitle": "Battle of Zand River",
+  "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Zand_River"
  }
 ]
