@@ -1,11 +1,15 @@
 {
   "_help": "rejected: Wikidata IDs (e.g. Q12345) or names you never want listed as discovered battlefields. aliases: extra words that should link a YouTube video to a battle already in battles.json.",
   "rejected": [
+    "Q126951333",
     "Q1286274",
+    "Q1497947",
+    "Q2838906",
     "Q2889803",
     "Q2889933",
     "Q2890273",
     "Q2890347",
+    "Q4677294",
     "Q5123963",
     "Q736490"
   ],
