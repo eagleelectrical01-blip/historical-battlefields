@@ -431,6 +431,7 @@ function nextChunk(tok) {
 }
 function paintReadButtons() {
   $$('[data-act="read"]').forEach(function (b) { b.textContent = (TTS.id && b.dataset.id === TTS.id) ? "⏹ Stop" : "🔊 Read"; });
+  $$('[data-act="readmore"]').forEach(function (b) { b.textContent = (TTS.id && b.dataset.id + "#more" === TTS.id) ? "⏹ Stop reading" : "🔊 Read the full article"; });
 }
 
 /* ================================================================ Wikipedia */
@@ -490,7 +491,7 @@ function renderWiki(b, r) {
     return line.trim() ? "<p>" + esc(line) + "</p>" : "";
   }).join("");
   html += '<div class="wikitext collapsed">' + (body || "<p>No article text available.</p>") + "</div>" +
-    '<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="expand">Read more ▼</button>' +
+    '<div class="actions" style="margin-top:8px"><button class="btn sm" data-act="readmore" data-id="' + esc(b.id) + '">🔊 Read the full article</button><button class="btn sm" data-act="expand">Read more ▼</button>' +
     '<a class="btn sm" target="_blank" rel="noopener" href="' + esc(r.url) + '">Open on Wikipedia ↗</a></div>';
   return html;
 }
@@ -534,6 +535,22 @@ function toggleInfo(id, el) {
   if (box.dataset.loaded) return;
   box.innerHTML = '<div class="status">Loading from Wikipedia…</div>';
   loadWiki(b).then(function (r) { box.dataset.loaded = "1"; box.innerHTML = renderWiki(b, r); });
+}
+/* Reads the whole Wikipedia article from "More info" (phone voice) until it ends or Stop is pressed. */
+function readMore(id) {
+  var mid = id + "#more";
+  if (TTS.id === mid) { stopSpeak(); return; }
+  var b = byId(id); if (!b) return;
+  var r = wikiCache.get(b.wikiTitle || b.name);
+  if (!r || !r.text) { toast("The article has not loaded yet."); return; }
+  var skip = /^(see also|references|notes|footnotes|citations|sources|bibliography|further reading|external links|gallery)$/i, out = [b.name + "."], stop = false;
+  String(r.text).split(/\n+/).forEach(function (line) {
+    if (stop) return;
+    var h = line.match(/^=+\s*(.*?)\s*=+$/);
+    if (h) { if (skip.test(h[1])) { stop = true; return; } if (h[1]) out.push(h[1] + "."); return; }
+    if (line.trim()) out.push(line.trim());
+  });
+  speak(out.join(" "), mid);
 }
 function readItem(id) {
   if (TTS.id === id) { stopSpeak(); return; }
@@ -950,7 +967,7 @@ if ("serviceWorker" in navigator) {
 /* ================================================================ events */
 var ACT = {
   locate: locate, online: searchOnline,
-  info: toggleInfo, read: function (id) { readItem(id); },
+  info: toggleInfo, read: function (id) { readItem(id); }, readmore: function (id) { readMore(id); },
   map: function (id) { showOnMap(id); },
   detail: function (id) { $("#banner").hidden = true; openSheet(id); },
   closeSheet: closeSheet, closeBanner: function () { $("#banner").hidden = true; },
