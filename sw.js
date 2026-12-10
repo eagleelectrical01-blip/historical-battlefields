@@ -1,6 +1,6 @@
 // Service worker - Historical Battlefields of South Africa
 // Bump VERSION whenever you publish a new index.html so installed copies show the "updated" bar.
-const VERSION = "v1.2.1";
+const VERSION = "v1.2.2";
 const VOICE_CACHE = "bhvoice";   // recordings live here so an app update never deletes them (file names change when the text changes)
 const CACHE = "bh-" + VERSION;
 
