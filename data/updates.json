@@ -1,9 +1,30 @@
 {
  "schema": 1,
- "lastChange": "2026-12-10T10:10:46.204Z",
+ "lastChange": "2026-12-11T20:52:10.655Z",
  "videos": [],
- "discovered": [],
+ "discovered": [
+  {
+   "qid": "Q3485903",
+   "name": "Siege of Jammerbergdrift",
+   "lat": -29.71,
+   "lon": 26.97,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Siege of Jammerbergdrift",
+   "itemUrl": "https://www.wikidata.org/wiki/Q3485903",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-11T20:52:10.655Z"
+  }
+ ],
  "changes": [
+  {
+   "date": "2026-12-11T20:52:10.655Z",
+   "type": "battle",
+   "ref": "Q3485903",
+   "text": "New battlefield found: Siege of Jammerbergdrift (1900)"
+  },
   {
    "date": "2026-12-10T06:21:46.168Z",
    "type": "battle",
