@@ -1,8 +1,22 @@
 {
  "schema": 1,
- "lastChange": "2026-12-11T20:52:10.655Z",
+ "lastChange": "2026-12-12T19:40:00.923Z",
  "videos": [],
  "discovered": [
+  {
+   "qid": "Q2889133",
+   "name": "Battle of Leliefontein",
+   "lat": -25.96666667,
+   "lon": 30.05,
+   "year": 1900,
+   "war": "BOER",
+   "description": "",
+   "wikiTitle": "Battle of Leliefontein",
+   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Leliefontein",
+   "source": "wikidata",
+   "status": "unverified",
+   "firstSeen": "2026-12-12T19:40:00.923Z"
+  },
   {
    "qid": "Q3485903",
    "name": "Siege of Jammerbergdrift",
@@ -15,10 +29,19 @@
    "itemUrl": "https://www.wikidata.org/wiki/Q3485903",
    "source": "wikidata",
    "status": "unverified",
-   "firstSeen": "2026-12-11T20:52:10.655Z"
+   "firstSeen": "2026-12-11T20:52:10.655Z",
+   "_keys": [
+    "jammerbergdrift"
+   ]
   }
  ],
  "changes": [
+  {
+   "date": "2026-12-12T19:40:00.923Z",
+   "type": "battle",
+   "ref": "Q2889133",
+   "text": "New battlefield found: Battle of Leliefontein (1900)"
+  },
   {
    "date": "2026-12-11T20:52:10.655Z",
    "type": "battle",
