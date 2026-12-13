@@ -1,40 +1,8 @@
 {
  "schema": 1,
- "lastChange": "2026-12-12T19:40:00.923Z",
+ "lastChange": "2026-12-13T19:04:47.837Z",
  "videos": [],
- "discovered": [
-  {
-   "qid": "Q2889133",
-   "name": "Battle of Leliefontein",
-   "lat": -25.96666667,
-   "lon": 30.05,
-   "year": 1900,
-   "war": "BOER",
-   "description": "",
-   "wikiTitle": "Battle of Leliefontein",
-   "itemUrl": "https://en.wikipedia.org/wiki/Battle_of_Leliefontein",
-   "source": "wikidata",
-   "status": "unverified",
-   "firstSeen": "2026-12-12T19:40:00.923Z"
-  },
-  {
-   "qid": "Q3485903",
-   "name": "Siege of Jammerbergdrift",
-   "lat": -29.71,
-   "lon": 26.97,
-   "year": 1900,
-   "war": "BOER",
-   "description": "",
-   "wikiTitle": "Siege of Jammerbergdrift",
-   "itemUrl": "https://www.wikidata.org/wiki/Q3485903",
-   "source": "wikidata",
-   "status": "unverified",
-   "firstSeen": "2026-12-11T20:52:10.655Z",
-   "_keys": [
-    "jammerbergdrift"
-   ]
-  }
- ],
+ "discovered": [],
  "changes": [
   {
    "date": "2026-12-12T19:40:00.923Z",
